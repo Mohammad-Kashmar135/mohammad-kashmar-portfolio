@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohammad Bassam Kashmar | Full-Stack, Data Analysis & Research</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Space Grotesk (EN), Cairo (AR), JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'sans-serif'],
+            arabic: ['"Cairo"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ============================================================
+       IRIDESCENT SPATIAL GLASS THEME (LIGHT DEFAULT + DARK TOGGLE)
+       ============================================================ */
+    :root,
+    html[data-theme="light"] {
+      --bg-canvas: #F6F8FF;
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-bg-strong: rgba(255, 255, 255, 0.90);
+      --glass-border: rgba(255, 255, 255, 0.92);
+      --glass-outline: rgba(124, 58, 237, 0.14);
+      --glass-outline-hover: rgba(124, 58, 237, 0.36);
+      --glass-shadow: 0 14px 36px -14px rgba(109, 40, 217, 0.12), 0 4px 14px -4px rgba(0, 212, 180, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --glass-shadow-hover: 0 22px 48px -14px rgba(124, 58, 237, 0.22), 0 8px 20px -6px rgba(0, 212, 180, 0.16), inset 0 1px 0 rgba(255, 255, 255, 1);
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --accent-violet: #7C3AED;
+      --accent-mint: #00D4B4;
+      --accent-sky: #38BDF8;
+      --accent-violet-soft: rgba(124, 58, 237, 0.10);
+      --accent-mint-soft: rgba(0, 212, 180, 0.12);
+      --pill-bg: rgba(255, 255, 255, 0.80);
+      --divider: rgba(15, 23, 42, 0.08);
+      --arc-track: rgba(148, 163, 184, 0.26);
+      --arc-ring: rgba(124, 58, 237, 0.22);
+      --modal-backdrop: rgba(15, 23, 42, 0.42);
+      --orb-opacity: 0.26;
+      --card-glow: rgba(124, 58, 237, 0.12);
+    }
+
+    html[data-theme="dark"] {
+      --bg-canvas: #060812;
+      --glass-bg: rgba(15, 20, 38, 0.65);
+      --glass-bg-strong: rgba(14, 19, 36, 0.92);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-outline: rgba(255, 255, 255, 0.10);
+      --glass-outline-hover: rgba(0, 245, 212, 0.42);
+      --glass-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      --glass-shadow-hover: 0 26px 56px -14px rgba(139, 92, 246, 0.30), 0 0 24px -6px rgba(0, 245, 212, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --accent-violet: #8B5CF6;
+      --accent-mint: #00F5D4;
+      --accent-sky: #38BDF8;
+      --accent-violet-soft: rgba(139, 92, 246, 0.18);
+      --accent-mint-soft: rgba(0, 245, 212, 0.14);
+      --pill-bg: rgba(255, 255, 255, 0.06);
+      --divider: rgba(255, 255, 255, 0.09);
+      --arc-track: rgba(248, 250, 252, 0.14);
+      --arc-ring: rgba(0, 245, 212, 0.28);
+      --modal-backdrop: rgba(3, 5, 12, 0.76);
+      --orb-opacity: 0.24;
+      --card-glow: rgba(0, 245, 212, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.45s ease, color 0.4s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    html[dir="rtl"] body,
+    html[dir="rtl"] h1,
+    html[dir="rtl"] h2,
+    html[dir="rtl"] h3,
+    html[dir="rtl"] h4,
+    html[dir="rtl"] p,
+    html[dir="rtl"] button,
+    html[dir="rtl"] a {
+      font-family: 'Cairo', sans-serif;
+    }
+
+    html[dir="rtl"] .font-mono {
+      font-family: 'JetBrains Mono', monospace !important;
+    }
+
+    /* ============================================================
+       ANIMATED AURORA MESH ORBS (GPU-ACCELERATED)
+       ============================================================ */
+    .aurora-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    @keyframes auroraFloat1 {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(42px, 28px, 0) scale(1.08); }
+    }
+    @keyframes auroraFloat2 {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-38px, 34px, 0) scale(1.06); }
+    }
+    @keyframes auroraFloat3 {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(24px, -30px, 0) scale(1.05); }
+    }
+
+    .aurora-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(85px);
+      opacity: var(--orb-opacity);
+      will-change: transform;
+      transition: opacity 0.5s ease;
+    }
+    .orb-violet {
+      top: -120px; left: -90px; width: 520px; height: 520px;
+      background: radial-gradient(circle, var(--accent-violet) 0%, transparent 70%);
+      animation: auroraFloat1 16s ease-in-out infinite;
+    }
+    .orb-mint {
+      top: 12%; right: -110px; width: 480px; height: 480px;
+      background: radial-gradient(circle, var(--accent-mint) 0%, transparent 70%);
+      animation: auroraFloat2 19s ease-in-out infinite;
+    }
+    .orb-sky {
+      bottom: -140px; left: 32%; width: 540px; height: 440px;
+      background: radial-gradient(circle, var(--accent-sky) 0%, transparent 70%);
+      animation: auroraFloat3 22s ease-in-out infinite;
+    }
+
+    /* ============================================================
+       FROSTED SPATIAL GLASS SURFACES & SPECULAR SHINE
+       ============================================================ */
+    .glass-card {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border: 1px solid var(--glass-border);
+      outline: 1px solid var(--glass-outline);
+      box-shadow: var(--glass-shadow);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, outline-color 0.3s ease, background-color 0.4s ease;
+    }
+
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 28%);
+      pointer-events: none;
+      opacity: 0.55;
+    }
+    html[data-theme="dark"] .glass-card::before {
+      opacity: 0.14;
+    }
+
+    .glass-interactive:hover {
+      outline-color: var(--glass-outline-hover);
+      box-shadow: var(--glass-shadow-hover);
+    }
+
+    /* 3D Mouse-Follow Glow & Tilt for Project Bento Cards */
+    .tilt-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+      overflow: hidden;
+    }
+    .tilt-card .mouse-glow {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), var(--card-glow), transparent 70%);
+    }
+    .tilt-card:hover .mouse-glow {
+      opacity: 1;
+    }
+
+    .glass-modal {
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(26px) saturate(160%);
+      -webkit-backdrop-filter: blur(26px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      outline: 1px solid var(--glass-outline-hover);
+      box-shadow: 0 32px 72px -18px rgba(0, 0, 0, 0.38);
+    }
+
+    .text-main { color: var(--text-primary); }
+    .text-sub { color: var(--text-secondary); }
+    .text-dim { color: var(--text-muted); }
+    .text-violet { color: var(--accent-violet); }
+    .text-mint { color: var(--accent-mint); }
+    .border-soft { border-color: var(--divider); }
+
+    .gradient-heading {
+      background: linear-gradient(135deg, #6D28D9 0%, #00C4A7 55%, #2563EB 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    html[data-theme="dark"] .gradient-heading {
+      background: linear-gradient(135deg, #A78BFA 0%, #00F5D4 55%, #38BDF8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* ============================================================
+       SIGNATURE 'MINIMAL ORBITAL ARC' NAVIGATION
+       ============================================================ */
+    .orbital-stage-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    /* Desktop Semicircular Orbital Arc Container */
+    .orbital-desktop {
+      position: relative;
+      width: 100%;
+      max-width: 920px;
+      height: 225px;
+      margin: 0 auto;
+    }
+
+    .orbital-pill {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px) saturate(150%);
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
+      border: 1px solid var(--glass-border);
+      outline: 1px solid var(--glass-outline);
+      box-shadow: var(--glass-shadow);
+      border-radius: 9999px;
+      padding: 11px 22px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      z-index: 15;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, outline-color 0.35s ease, background-color 0.35s ease;
+    }
+
+    .orbital-pill:hover {
+      transform: translate(-50%, -50%) scale(1.05);
+      outline-color: var(--glass-outline-hover);
+      box-shadow: var(--glass-shadow-hover);
+    }
+
+    .orbital-pill.active {
+      transform: translate(-50%, -50%) scale(1.09);
+      background: var(--glass-bg-strong);
+      outline-color: var(--accent-violet);
+      box-shadow: 0 18px 42px -10px rgba(124, 58, 237, 0.32), 0 0 26px -6px rgba(0, 212, 180, 0.28);
+      z-index: 20;
+    }
+
+    .orbital-pill .pill-icon {
+      color: var(--accent-violet);
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+    .orbital-pill.active .pill-icon {
+      color: var(--accent-mint);
+      transform: scale(1.1);
+    }
+
+    /* Active Concentric Rings + Orbiting Planet + Luminous Curved Bottom Arc */
+    .orbital-halo {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 176px;
+      height: 176px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      opacity: 0;
+      scale: 0.72;
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), scale 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: -1;
+    }
+
+    .orbital-pill.active .orbital-halo {
+      opacity: 1;
+      scale: 1;
+    }
+
+    @keyframes slowOrbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .planet-orbit-group {
+      transform-origin: 88px 88px;
+      animation: slowOrbitSpin 9s linear infinite;
+    }
+
+    /* Mobile Responsive Orbital Pill Bar (2x2 Grid) */
+    .orbital-mobile-btn {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      outline: 1px solid var(--glass-outline);
+      box-shadow: var(--glass-shadow);
+      border-radius: 20px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+    }
+    .orbital-mobile-btn.active {
+      background: var(--glass-bg-strong);
+      outline-color: var(--accent-violet);
+      box-shadow: 0 12px 28px -8px rgba(124, 58, 237, 0.26);
+      transform: translateY(-2px);
+    }
+    .orbital-mobile-btn .mobile-glow-arc {
+      position: absolute;
+      bottom: 0;
+      left: 18%;
+      right: 18%;
+      height: 3.5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-violet), var(--accent-mint));
+      opacity: 0;
+      transform: scaleX(0.4);
+      transition: all 0.32s ease;
+    }
+    .orbital-mobile-btn.active .mobile-glow-arc {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+
+    /* ============================================================
+       STAGE REVEAL & STAGGERED CARD ANIMATIONS
+       ============================================================ */
+    @keyframes stageFadeSlide {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .stage-reveal {
+      animation: stageFadeSlide 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .stagger-item {
+      opacity: 0;
+      animation: stageFadeSlide 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Interactive Workflow Step & Tool Chips */
+    .workflow-step {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      outline: 1px solid var(--glass-outline);
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .workflow-step:hover,
+    .workflow-step.active {
+      background: var(--glass-bg-strong);
+      outline-color: var(--accent-mint);
+      box-shadow: 0 14px 30px -10px rgba(0, 212, 180, 0.22);
+      transform: translateY(-2px);
+    }
+
+    .tool-chip {
+      background: var(--pill-bg);
+      border: 1px solid var(--glass-outline);
+      color: var(--text-primary);
+      transition: all 0.28s ease;
+    }
+    .tool-chip.highlighted {
+      background: linear-gradient(135deg, var(--accent-violet), var(--accent-mint));
+      border-color: transparent;
+      color: #FFFFFF;
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 8px 20px -6px rgba(124, 58, 237, 0.45);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(124, 58, 237, 0.28);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-violet);
+    }
+  </style>
+<link rel="stylesheet" href="./glass-rail.css">
+<script src="./request-guard.js"></script>
+</head>
+
+<body class="relative min-h-screen flex flex-col">
+  <canvas id="energy-field" aria-hidden="true"></canvas>
+
+  <!-- Animated Iridescent Aurora Orbs -->
+  <div class="aurora-layer" aria-hidden="true">
+    <div class="aurora-orb orb-violet"></div>
+    <div class="aurora-orb orb-mint"></div>
+    <div class="aurora-orb orb-sky"></div>
+  </div>
+
+  <!-- ============================================================
+       1. MINIMAL FLOATING GLASS TOP BAR
+       ============================================================ -->
+  <header class="sticky top-0 z-40 px-3 sm:px-6 pt-3 pb-2">
+    <div class="max-w-5xl mx-auto glass-card rounded-2xl px-3.5 sm:px-5 py-2.5 flex items-center justify-between gap-3">
+      <!-- Profile identity and availability -->
+      <div class="flex min-w-0 items-center gap-3">
+        <button type="button" onclick="window.scrollTo({top:0, behavior:'smooth'})" class="site-brand flex min-w-0 items-center gap-2.5 text-start group">
+          <img class="site-brand-photo" src="./profile-avatar.jpg" alt="" width="36" height="36">
+          <span class="font-display font-bold text-sm text-main" data-i18n="hero_name">Mohammad Bassam Kashmar</span>
+        </button>
+
+        <span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold"
+              style="background: var(--accent-mint-soft); color: var(--accent-mint);">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style="background: var(--accent-mint);"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2" style="background: var(--accent-mint);"></span>
+          </span>
+          <span data-i18n="status_open">Open to Opportunities</span>
+        </span>
+      </div>
+
+      <!-- Right: Language Switcher + Smooth Theme Toggle -->
+      <div class="flex shrink-0 items-center gap-2">
+        <button id="lang-btn" class="px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 border transition hover:scale-[1.03]"
+                style="background: var(--pill-bg); border-color: var(--glass-outline); color: var(--text-primary);"
+                title="Switch Language">
+          <span class="font-mono text-[11px] text-violet">EN</span>
+          <span class="text-dim">⇄</span>
+          <span class="text-xs font-bold text-mint">عربي</span>
+        </button>
+
+        <button id="theme-btn" class="px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 border transition hover:scale-[1.03]"
+                style="background: var(--pill-bg); border-color: var(--glass-outline); color: var(--text-primary);"
+                aria-label="Toggle Light and Dark Theme">
+          <span id="theme-icon" class="inline-flex items-center justify-center transition-transform duration-300">
+            <!-- Sun SVG -->
+            <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+          </span>
+          <span id="theme-label" class="hidden sm:inline" data-i18n="theme_light">Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       MAIN CONTAINER
+       ============================================================ -->
+  <main class="relative z-10 flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 pt-7 sm:pt-10 pb-16">
+
+    <!-- ==========================================================
+         2. CLEAN, SPACIOUS HERO SECTION
+         ========================================================== -->
+    <section class="hero-layout mb-6 sm:mb-8 stage-reveal">
+      <div class="hero-portrait">
+        <div class="hero-portrait-inner"><img src="./profile-avatar.jpg" width="460" height="460" alt="Mohammad Bassam Kashmar" decoding="async"></div>
+      </div>
+      <div class="hero-brief">
+      <!-- Location Pill -->
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium mb-4 border"
+           style="background: var(--pill-bg); border-color: var(--glass-outline); color: var(--text-secondary);">
+        <svg class="w-3.5 h-3.5 text-violet" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        <span data-i18n="hero_location">Hama, Syria</span>
+      </div>
+
+      <!-- Name -->
+      <h1 class="hero-name font-extrabold tracking-tight leading-tight mb-3 gradient-heading" data-i18n="hero_name">
+        Mohammad Bassam Kashmar
+      </h1>
+
+      <!-- Dynamic Subtitle -->
+      <p class="text-sm sm:text-base font-semibold text-main mb-2.5" data-i18n="hero_subtitle">
+        Full-Stack Developer • Data Analyst • Academic Researcher
+      </p>
+
+      <!-- Brief Crisp Summary -->
+      <p class="text-base text-sub max-w-xl leading-relaxed" data-i18n="hero_summary">
+        Building TypeScript web & mobile applications, scalable NestJS/Express APIs, Python ML analytics workflows, and peer-reviewed international research.
+      </p>
+      </div>
+
+      <!-- Quick Action Pills -->
+      <div class="hero-meta flex flex-col items-center gap-4">
+      <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+        <button onclick="copyToClipboard('Mohammad.b.kashmar@gmail.com', currentLang === 'en' ? 'Email copied!' : 'تم نسخ البريد الإلكتروني!')"
+                class="px-4 py-2 rounded-full text-xs font-bold text-white shadow-sm inline-flex items-center gap-1.5 transition hover:scale-[1.03] hover:opacity-95"
+                style="background: linear-gradient(135deg, var(--accent-violet), var(--accent-mint));">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          <span data-i18n="pill_copy_email">Copy Email</span>
+        </button>
+
+        <a href="https://github.com/Mohammad-Kashmar135" target="_blank" rel="noopener"
+           class="glass-card glass-interactive px-3.5 py-2 rounded-full text-xs font-semibold text-main inline-flex items-center gap-1.5">
+          <span>GitHub</span>
+          <span class="text-violet">↗</span>
+        </a>
+
+        <button onclick="copyToClipboard('0009-0005-0914-3678', currentLang === 'en' ? 'ORCID copied!' : 'تم نسخ معرّف ORCID!')"
+                class="glass-card glass-interactive px-3.5 py-2 rounded-full text-xs font-mono font-semibold text-main inline-flex items-center gap-1.5">
+          <span class="text-mint">ORCID</span>
+          <span dir="ltr">0009-0005-0914-3678</span>
+        </button>
+
+        <a class="profile-link" href="https://wa.me/qr/M5TWFIV33WAMN1" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="profile-link" href="https://www.linkedin.com/in/mohammad-kashmar-623baa220" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="profile-link" href="./Mohammad_Kashmar_Full_Stack_CV.pdf" target="_blank" rel="noopener" data-i18n="view_cv">View CV</a>
+        <a class="profile-link project-request-cta" href="#project-request" data-i18n="request_title">Request a project</a>
+      </div>
+      <div class="flex justify-center text-center">
+        <span class="glass-card px-4 py-2 rounded-2xl text-sm font-medium text-sub inline-flex items-center gap-2">
+          <svg class="w-3.5 h-3.5 text-violet shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422A12.083 12.083 0 0112 21a12.083 12.083 0 01-6.16-10.422L12 14z"/></svg>
+          <span>
+            <span class="block" data-i18n="pill_edu">Bachelor of Electrical Engineering · Department of Communication and Electronics Engineering</span>
+            <span class="block mt-1" data-i18n="pill_university">Homs University (2019–2024)</span>
+          </span>
+        </span>
+      </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         3. SIGNATURE 'MINIMAL ORBITAL ARC' NAVIGATION
+         ========================================================== -->
+<section class="rail-shell">
+  <div class="glass-rail" role="tablist" aria-label="Portfolio sections" style="--rail-position:12.5%">
+    <div class="rail-track" aria-hidden="true"></div>
+    <div class="rail-beam" aria-hidden="true"></div>
+    <div class="rail-electric" aria-hidden="true"></div>
+    <button type="button" class="rail-node active" id="rail-fullstack"
+        role="tab" aria-controls="content-stage" aria-selected="true" tabindex="0" data-domain="fullstack">
+      <span class="rail-frame" aria-hidden="true"><span class="rail-tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+      </span><span class="rail-electrons"><i></i><i></i></span></span><span class="rail-label" data-i18n="nav_fullstack">Full-Stack</span>
+    </button>
+<button type="button" class="rail-node" id="rail-data"
+        role="tab" aria-controls="content-stage" aria-selected="false" tabindex="-1" data-domain="data">
+      <span class="rail-frame" aria-hidden="true"><span class="rail-tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13h3l3-5 4 9 4-10 3 6h3 M12 2a10 10 0 1 1-10 10"/></svg>
+      </span><span class="rail-electrons"><i></i><i></i></span></span><span class="rail-label" data-i18n="nav_data">Data Analysis</span>
+    </button>
+<button type="button" class="rail-node" id="rail-research"
+        role="tab" aria-controls="content-stage" aria-selected="false" tabindex="-1" data-domain="research">
+      <span class="rail-frame" aria-hidden="true"><span class="rail-tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6m-6 4h6"/></svg>
+      </span><span class="rail-electrons"><i></i><i></i></span></span><span class="rail-label" data-i18n="nav_research">Research</span>
+    </button>
+<button type="button" class="rail-node" id="rail-conferences"
+        role="tab" aria-controls="content-stage" aria-selected="false" tabindex="-1" data-domain="conferences">
+      <span class="rail-frame" aria-hidden="true"><span class="rail-tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM7 13v-1a5 5 0 0 1 10 0v1M3 13h18l-2 4H5zm4 4 1 5h8l1-5"/></svg>
+      </span><span class="rail-electrons"><i></i><i></i></span></span><span class="rail-label" data-i18n="nav_conferences">Conferences</span>
+    </button>
+  </div>
+</section>
+
+    <!-- ==========================================================
+         4. FOCUSED CONTENT STAGE (1 Domain at a Time)
+         ========================================================== -->
+    <section id="content-stage" role="tabpanel" tabindex="0" aria-labelledby="rail-fullstack" class="min-h-[420px]"></section>
+
+    <section id="project-request" class="glass-card rounded-3xl p-5 sm:p-8 mt-10" aria-labelledby="request-heading">
+      <h2 id="request-heading" class="font-display font-bold text-2xl text-main" data-i18n="request_title">Request a project</h2>
+      <p class="text-sub mt-2 mb-5" data-i18n="request_intro">Tell me what you need. This form prepares a message in your email app so you can review it and send it.</p>
+      <form id="request-form" class="request-form" action="mailto:Mohammad.b.kashmar@gmail.com" method="post" enctype="text/plain">
+        <label><span data-i18n="request_name">Your name</span><input name="name" autocomplete="name" maxlength="100" required></label>
+        <label><span data-i18n="request_email">Your email</span><input name="email" type="email" autocomplete="email" dir="ltr" maxlength="150" required></label>
+        <label><span data-i18n="request_type">Project type</span>
+          <select name="type" required>
+            <option value="" data-i18n="request_choose">Choose a project type</option>
+            <option value="Web development" data-i18n="request_web">Web development</option>
+            <option value="Mobile app" data-i18n="request_mobile">Mobile app</option>
+            <option value="Data analysis" data-i18n="request_data">Data analysis</option>
+            <option value="Other" data-i18n="request_other">Other</option>
+          </select>
+        </label>
+        <label><span data-i18n="request_schedule">Timeline (optional)</span><input name="timeline" maxlength="100"></label>
+        <label class="request-wide"><span data-i18n="request_details">Project details</span><textarea name="details" rows="5" maxlength="1200" required></textarea></label>
+        <div class="request-wide flex flex-wrap items-center gap-3">
+          <button type="submit" class="profile-link project-request-cta" data-i18n="request_submit">Open email draft</button>
+          <a class="profile-link" href="https://wa.me/qr/M5TWFIV33WAMN1" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+        <p id="request-feedback" class="request-wide text-sm text-sub" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       5. COMPACT FOOTER CONTACT HUB
+       ============================================================ -->
+  <footer class="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 pb-10">
+    <div class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="copyToClipboard('Mohammad.b.kashmar@gmail.com', currentLang === 'en' ? 'Email copied!' : 'تم نسخ البريد الإلكتروني!')"
+                class="px-3.5 py-2 rounded-xl text-xs font-mono font-medium border transition hover:scale-[1.02]"
+                style="background: var(--pill-bg); border-color: var(--glass-outline); color: var(--text-primary);">
+          Mohammad.b.kashmar@gmail.com
+        </button>
+        <button onclick="copyToClipboard('+963 991 029 240', currentLang === 'en' ? 'Phone copied!' : 'تم نسخ رقم الهاتف!')"
+                class="px-3.5 py-2 rounded-xl text-xs font-mono font-medium border transition hover:scale-[1.02]"
+                style="background: var(--pill-bg); border-color: var(--glass-outline); color: var(--text-primary);" dir="ltr">
+          +963 991 029 240
+        </button>
+        <a href="https://github.com/Mohammad-Kashmar135" target="_blank" rel="noopener"
+           class="px-3.5 py-2 rounded-xl text-xs font-semibold transition hover:scale-[1.02]"
+           style="background: var(--accent-violet-soft); color: var(--accent-violet);">
+          GitHub
+        </a>
+        <a class="profile-link" href="https://wa.me/qr/M5TWFIV33WAMN1" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="profile-link" href="https://www.linkedin.com/in/mohammad-kashmar-623baa220" target="_blank" rel="noopener">LinkedIn</a>
+        <button onclick="copyToClipboard('0009-0005-0914-3678', currentLang === 'en' ? 'ORCID copied!' : 'تم نسخ معرّف ORCID!')"
+                class="px-3.5 py-2 rounded-xl text-xs font-mono font-semibold transition hover:scale-[1.02]"
+                style="background: var(--accent-mint-soft); color: var(--accent-mint);">
+          ORCID
+        </button>
+      </div>
+
+      <div class="text-xs font-mono text-dim">
+        © 2026 Mohammad Bassam Kashmar
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       SLEEK GLASS MODAL (Project Details)
+       ============================================================ -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background: var(--modal-backdrop); backdrop-filter: blur(10px);">
+    <div class="glass-modal rounded-3xl max-w-xl w-full p-6 sm:p-8 relative max-h-[88vh] overflow-y-auto stage-reveal">
+      <button id="modal-close-btn" class="absolute top-5 right-5 rtl:right-auto rtl:left-5 w-9 h-9 rounded-xl flex items-center justify-center border text-sm font-bold transition hover:scale-105"
+              style="background: var(--pill-bg); border-color: var(--glass-outline); color: var(--text-primary);" aria-label="Close">
+        ✕
+      </button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       FLOATING TOAST NOTIFICATION
+       ============================================================ -->
+  <div id="toast" class="fixed bottom-6 right-6 z-[60] px-4 py-2.5 rounded-2xl glass-modal text-xs font-semibold flex items-center gap-2 translate-y-16 opacity-0 transition-all duration-300 pointer-events-none">
+    <span class="w-2 h-2 rounded-full" style="background: var(--accent-mint);"></span>
+    <span id="toast-text" class="text-main"></span>
+  </div>
+
+  <!-- ============================================================
+       APPLICATION LOGIC (I18N, DATA, ORBITAL SWEEP, 3D TILT, CHARTS)
+       ============================================================ -->
+  <script>
+    /* ------------------------------------------------------------
+       1. BILINGUAL UI DICTIONARY (EN / AR)
+       ------------------------------------------------------------ */
+    const I18N = {
+      en: {
+        status_open: 'Open to Opportunities',
+        theme_light: 'Light',
+        theme_dark: 'Dark',
+        hero_location: 'Hama, Syria',
+        hero_name: 'Mohammad Bassam Kashmar',
+        hero_subtitle: 'Full-Stack Developer • Data Analyst • Academic Researcher',
+        hero_summary: 'Building TypeScript web & mobile applications, scalable NestJS/Express APIs, Python ML analytics workflows, and peer-reviewed international research.',
+        pill_copy_email: 'Copy Email',
+        pill_edu: 'Bachelor of Electrical Engineering · Department of Communication and Electronics Engineering',
+        pill_university: 'Homs University (2019–2024)',
+        view_cv: 'View CV',
+        request_title: 'Request a project',
+        request_intro: 'Tell me what you need. This form prepares a message in your email app so you can review it and send it.',
+        request_name: 'Your name',
+        request_email: 'Your email',
+        request_type: 'Project type',
+        request_choose: 'Choose a project type',
+        request_web: 'Web development',
+        request_mobile: 'Mobile app',
+        request_data: 'Data analysis',
+        request_other: 'Other',
+        request_schedule: 'Timeline (optional)',
+        request_details: 'Project details',
+        request_submit: 'Open email draft',
+        request_cooldown: 'Please wait 45 seconds between email drafts. You can continue on WhatsApp.',
+        request_duplicate: 'You already opened a draft for this request. Check your drafts or use WhatsApp if the email app did not open.',
+        request_invalid: 'Enter your name and project details before continuing.',
+        request_prepared: 'Your draft is ready to open in your email app. Review it there and send it when ready.',
+        view_source: 'View source',
+        nav_fullstack: 'Full-Stack',
+        nav_data: 'Data Analysis',
+        nav_research: 'Research',
+        nav_conferences: 'Conferences',
+        // Full-Stack
+        fs_title: 'Full-Stack Engineering',
+        fs_sub: 'End-to-end TypeScript web & mobile apps, clean architectures, and documented REST APIs.',
+        sec_projects: 'Featured Projects',
+        sec_exp: 'Experience',
+        sec_stack: 'Tech Stack',
+        view_github: 'View on GitHub',
+        // Data Analysis
+        data_title: 'Data Analysis & University Teaching',
+        data_sub: '3 years of statistical modeling and Python ML automation combined with undergraduate instruction.',
+        workflow_title: 'Interactive Analytics Workflow',
+        workflow_hint: 'Click any step to highlight its tools & animate the signal wave',
+        wave_caption: 'Live Signal Model',
+        tools_title: 'Tools & Libraries',
+        methods_title: 'Statistical & ML Methods',
+        // Research
+        res_title: 'Published Journal Articles',
+        res_sub: 'Peer-reviewed international publications in health economics, crisis resilience, and industrial management.',
+        copy_orcid: 'Copy ORCID',
+        open_orcid: 'ORCID Profile',
+        copy_citation: 'Copy Citation',
+        journal_badge: 'Journal Article',
+        edu_label: 'Education',
+        edu_val: 'B.Sc. Electrical Engineering (Communication & Electronics) — Homs University, 2019–2024',
+        lang_label: 'Languages',
+        lang_val: 'Arabic (Native) • English (Fluent) • French (A1)',
+        // Conferences
+        conf_title: 'Conferences & Published Abstracts',
+        conf_sub: 'International conference presentations and published abstracts across Hungary, Malta, and interdisciplinary forums.',
+        conf_badge: 'Conference Abstract',
+      },
+      ar: {
+        status_open: 'متاح للفرص والمشاريع',
+        theme_light: 'فاتح',
+        theme_dark: 'داكن',
+        hero_location: 'حماة، سوريا',
+        hero_name: 'محمد بسام قشمر',
+        hero_subtitle: 'مطور ويب وموبايل • محلل بيانات • باحث أكاديمي',
+        hero_summary: 'تطوير تطبيقات ويب وموبايل بـ TypeScript، بناء واجهات NestJS/Express موثقة، أتمتة تحليل البيانات وتعلم الآلة بـ Python، ونشر أبحاث علمية دولية محكمة.',
+        pill_copy_email: 'نسخ البريد',
+        pill_edu: 'بكالوريوس الهندسة الكهربائية · قسم هندسة الاتصالات والإلكترونيات',
+        pill_university: 'جامعة حمص (2019–2024)',
+        view_cv: 'عرض السيرة الذاتية',
+        request_title: 'اطلب مشروعاً',
+        request_intro: 'خبرني عن مشروعك. النموذج بيجهّز رسالة بتطبيق البريد حتى تراجعها وترسلها.',
+        request_name: 'اسمك',
+        request_email: 'بريدك الإلكتروني',
+        request_type: 'نوع المشروع',
+        request_choose: 'اختر نوع المشروع',
+        request_web: 'تطوير ويب',
+        request_mobile: 'تطبيق موبايل',
+        request_data: 'تحليل بيانات',
+        request_other: 'أخرى',
+        request_schedule: 'المدة المطلوبة (اختياري)',
+        request_details: 'تفاصيل المشروع',
+        request_submit: 'فتح مسودة البريد',
+        request_cooldown: 'اترك ٤٥ ثانية بين المسودات. فيك تتابع عبر واتساب.',
+        request_duplicate: 'سبق وفتحت مسودة لهالطلب. راجع المسودات أو تواصل عبر واتساب إذا ما فتح تطبيق البريد.',
+        request_invalid: 'اكتب اسمك وتفاصيل المشروع قبل المتابعة.',
+        request_prepared: 'المسودة جاهزة لتفتح بتطبيق البريد. راجعها هناك واضغط إرسال لما تكون جاهز.',
+        view_source: 'عرض المصدر',
+        nav_fullstack: 'مطور ويب وموبايل',
+        nav_data: 'تحليل البيانات',
+        nav_research: 'الأبحاث',
+        nav_conferences: 'المؤتمرات',
+        // Full-Stack
+        fs_title: 'مطور ويب وموبايل',
+        fs_sub: 'تطبيقات ويب وموبايل متكاملة بـ TypeScript ومعماريات نظيفة وواجهات REST APIs موثقة.',
+        sec_projects: 'أبرز المشاريع',
+        sec_exp: 'الخبرة العملية',
+        sec_stack: 'المهارات التقنية',
+        view_github: 'عرض على GitHub',
+        // Data Analysis
+        data_title: 'تحليل البيانات والتدريس الجامعي',
+        data_sub: '3 سنوات في التحليل الإحصائي وأتمتة تعلم الآلة بـ Python إلى جانب التدريس الجامعي.',
+        workflow_title: 'مسار تحليل البيانات التفاعلي',
+        workflow_hint: 'اضغط على أي مرحلة لإبراز أدواتها وتحريك موجة البيانات',
+        wave_caption: 'نموذج البيانات التفاعلي',
+        tools_title: 'الأدوات والمكتبات',
+        methods_title: 'الأساليب الإحصائية وتعلم الآلة',
+        // Research
+        res_title: 'الأبحاث والأوراق العلمية المحكمة',
+        res_sub: 'منشورات دولية محكمة في اقتصاديات الصحة، التعاون الصحي في الأزمات، وإدارة بيئة العمل الصناعية.',
+        copy_orcid: 'نسخ ORCID',
+        open_orcid: 'ملف ORCID',
+        copy_citation: 'نسخ الاقتباس',
+        journal_badge: 'ورقة علمية محكمة',
+        edu_label: 'التعليم',
+        edu_val: 'بكالوريوس في الهندسة الكهربائية (قسم الاتصالات والإلكترونيات) — جامعة حمص، 2019–2024',
+        lang_label: 'اللغات',
+        lang_val: 'العربية (الأم) • الإنجليزية (بطلاقة) • الفرنسية (A1)',
+        // Conferences
+        conf_title: 'المؤتمرات والملخصات المنشورة',
+        conf_sub: 'مشاركات علمية وملخصات منشورة في مؤتمرات دولية في المجر ومالطا ومنتديات بحثية متعددة التخصصات.',
+        conf_badge: 'ملخص مؤتمر دولي',
+      }
+    };
+
+    /* ------------------------------------------------------------
+       2. COMPLETE CV DATA (100% VERIFIED)
+       ------------------------------------------------------------ */
+    const PROJECTS = [
+      {
+        id: 'wathiq',
+        title: { en: 'Wathiq — Volunteering Platform', ar: 'واثق — منصة التطوع' },
+        role: { en: 'UI/UX & Mobile Developer', ar: 'مصمم UI/UX ومطور موبايل' },
+        desc: {
+          en: 'Designed visual identity and interfaces for web and mobile; built Arabic RTL app in React Native & Expo for browsing events, applying to volunteer, and sharing QR-verifiable volunteer profiles.',
+          ar: 'تصميم الهوية البصرية وواجهات الويب والموبايل، وتطوير التطبيق العربي (RTL) بـ React Native و Expo لتصفح الفعاليات التطوعية والتقديم عليها ومشاركة ملفات تطوع موثقة عبر QR.'
+        },
+        tags: ['React Native', 'Expo', 'UI/UX', 'Arabic RTL', 'QR Profiles'],
+        github: 'https://github.com/Mohammad-Kashmar135/Wathiq'
+      },
+      {
+        id: 'smartshelf',
+        title: { en: 'SmartShelf — Pharmacy Inventory & Medicine Search', ar: 'SmartShelf — مخزون الصيدليات' },
+        role: { en: 'Full-Stack Developer', ar: 'مطور Full-Stack' },
+        desc: {
+          en: 'Built & documented NestJS dashboard API with stock value & expired inventory calculations; developed React interfaces for pharmacist dashboard, pharmacy profile & duty schedules.',
+          ar: 'بناء وتوثيق واجهة NestJS البرمجية للوحة التحكم مع حسابات قيمة المخزون والأدوية منتهية الصلاحية، وتطوير واجهات React للوحة الصيدلي وملف الصيدلية وجداول المناوبات.'
+        },
+        tags: ['NestJS', 'React', 'REST API', 'Swagger'],
+        github: 'https://github.com/Mohammad-Kashmar135/SmartShelf'
+      },
+      {
+        id: 'cinema',
+        title: { en: 'Cinema Booking Platform', ar: 'منصة حجز تذاكر السينما' },
+        role: { en: 'Solo Full-Stack Developer', ar: 'مطور Full-Stack مستقل' },
+        desc: {
+          en: 'Built bilingual platform end-to-end using React, NestJS, PostgreSQL & Prisma, from seat reservations to QR ticket issuance and admission validation.',
+          ar: 'تطوير منصة ثنائية اللغة بشكل متكامل باستخدام React و NestJS و PostgreSQL و Prisma، بدءاً من حجز المقاعد وصولاً إلى إصدار تذاكر QR والتحقق من الدخول.'
+        },
+        tags: ['React', 'NestJS', 'PostgreSQL', 'Prisma', 'QR Tickets'],
+        github: 'https://github.com/Mohammad-Kashmar135/cinema-booking-platform'
+      },
+      {
+        id: 'pitch',
+        title: { en: 'Football Pitch Booking System', ar: 'نظام حجز ملاعب كرة القدم' },
+        role: { en: 'Team Lead & Frontend Contributor', ar: 'قائد الفريق ومطور واجهات' },
+        desc: {
+          en: 'Led the team and contributed to the React frontend for a pitch reservation app with live availability and server-calculated pricing.',
+          ar: 'قيادة الفريق والمساهمة في تطوير واجهة React لتطبيق حجز الملاعب مع عرض التوافر اللحظي واحتساب التسعير من الخادم.'
+        },
+        tags: ['React', 'Team Lead', 'Live Availability', 'Pricing'],
+        github: 'https://github.com/Mohammad-Kashmar135/Football-Pitch-Booking-System'
+      },
+      {
+        id: 'b4f-board',
+        title: { en: 'B4F Board — Project Management', ar: 'B4F Board — إدارة المشاريع' },
+        role: { en: 'Full-Stack Contributor', ar: 'مساهم Full-Stack' },
+        desc: {
+          en: 'Contributed features to Next.js & NestJS project management app with issue tracking, sprints & drag-and-drop board.',
+          ar: 'المساهمة في تطوير ميزات تطبيق إدارة المشاريع بـ Next.js و NestJS مع تتبع المشكلات وإدارة الـ Sprints ولوحة السحب والإفلات.'
+        },
+        tags: ['Next.js', 'NestJS', 'Sprints', 'Drag & Drop'],
+        github: 'https://github.com/Mohammad-Kashmar135/b4f-board-final'
+      },
+      {
+        id: 'b4f-hub',
+        title: { en: 'B4F Hub — Opportunities & Community', ar: 'B4F Hub — الفرص والمجتمع' },
+        role: { en: 'Full-Stack Developer', ar: 'مطور Full-Stack' },
+        desc: {
+          en: 'Full-stack app for browsing, filtering & saving opportunities and viewing community posts using React, TypeScript, Redux Toolkit, and Express.',
+          ar: 'تطبيق متكامل لتصفح وتصفية وحفظ الفرص ومتابعة منشورات المجتمع باستخدام React و TypeScript و Redux Toolkit و Express.'
+        },
+        tags: ['React', 'TypeScript', 'Redux Toolkit', 'Express'],
+        github: 'https://github.com/Mohammad-Kashmar135/B4F-HUB-'
+      }
+    ];
+
+    PROJECTS.push(
+      {
+        id: 'before-you-buy',
+        title: { en: 'Before You Buy', ar: 'قبل أن تشتري' },
+        role: { en: 'Grocery Planning', ar: 'تخطيط مشتريات البقالة' },
+        desc: {
+          en: 'Tracks groceries at home, highlights items to use soon, and builds a shopping list to help reduce food waste.',
+          ar: 'يتابع المواد الغذائية الموجودة في المنزل، ويبرز ما يجب استخدامه قريباً، ويساعد في إعداد قائمة التسوق لتقليل الهدر.'
+        },
+        tags: ['Grocery Tracking', 'Shopping Lists'],
+        github: 'https://github.com/Mohammad-Kashmar135/Befor-You-Buy'
+      },
+      {
+        id: 'mystery-room',
+        title: { en: 'Mystery Room Game', ar: 'لعبة غرفة الألغاز' },
+        role: { en: 'Interactive Browser Game', ar: 'لعبة تفاعلية على المتصفح' },
+        desc: {
+          en: 'An interactive browser-based mystery room built with React, TypeScript, Node.js and Express.',
+          ar: 'غرفة ألغاز تفاعلية على المتصفح مبنية باستخدام React وTypeScript وNode.js وExpress.'
+        },
+        tags: ['React', 'TypeScript', 'Express'],
+        github: 'https://github.com/Mohammad-Kashmar135/mystery-room-game'
+      },
+      {
+        id: 'football-mini',
+        title: { en: 'Football Pitch Booking — B4F Mini Project', ar: 'حجز ملاعب كرة القدم — مشروع تدريبي مصغّر' },
+        role: { en: 'Bytes for Future Mini Project', ar: 'مشروع تدريبي من Bytes for Future' },
+        desc: {
+          en: 'A separate training repository for football pitch booking, with a responsive frontend and a NestJS API with DTO validation.',
+          ar: 'مستودع تدريبي منفصل لحجز ملاعب كرة القدم، يضم واجهة متجاوبة وواجهة NestJS برمجية تتحقق من بيانات الطلبات.'
+        },
+        tags: ['NestJS', 'TypeScript', 'DTO Validation'],
+        github: 'https://github.com/Mohammad-Kashmar135/mini-project2'
+      }
+    );
+
+    const EXPERIENCE = [
+      {
+        role: { en: 'Full-Stack Development Intern', ar: 'متدرب تطوير Full-Stack' },
+        org: { en: 'Aga Khan Foundation, Bytes for Future', ar: 'مؤسسة الآغا خان — Bytes for Future' },
+        period: { en: 'Aug–Dec 2026', ar: 'آب – كانون الأول 2026' },
+        desc: {
+          en: 'Web & mobile interfaces, Express & NestJS REST APIs, AuthN/AuthZ, PostgreSQL & MongoDB, Swagger docs.',
+          ar: 'بناء واجهات الويب والموبايل وتطوير REST APIs بـ Express و NestJS، وتنفيذ المصادقة والصلاحيات، والعمل مع PostgreSQL و MongoDB وتوثيق الواجهات بـ Swagger.'
+        }
+      },
+      {
+        role: { en: 'Freelance Web Developer', ar: 'مطور ويب مستقل' },
+        org: { en: 'Independent Client Work', ar: 'مشاريع ويب مستقلة' },
+        period: { en: 'Freelance', ar: 'عمل حر' },
+        desc: {
+          en: 'Responsive React apps connected to REST APIs, sign-in flows & protected routes.',
+          ar: 'بناء تطبيقات React متجاوبة وربطها مع REST APIs، بما في ذلك مسارات تسجيل الدخول وحماية المسارات.'
+        }
+      }
+    ];
+
+    const TECH_STACK = [
+      { title: { en: 'Languages', ar: 'اللغات' }, items: ['TypeScript', 'JavaScript'] },
+      { title: { en: 'Web & Mobile', ar: 'الويب والموبايل' }, items: ['React', 'Next.js', 'React Native', 'Expo', 'Redux Toolkit', 'Tailwind CSS', 'HTML', 'CSS'] },
+      { title: { en: 'Backend & Data', ar: 'الباك-إند والبيانات' }, items: ['Node.js', 'NestJS', 'Express', 'REST APIs', 'PostgreSQL', 'MongoDB', 'Prisma'] },
+      { title: { en: 'Tools', ar: 'الأدوات' }, items: ['Git', 'GitHub', 'Postman', 'Swagger/OpenAPI'] }
+    ];
+
+    const DATA_WORKFLOW = [
+      {
+        num: '01',
+        title: { en: 'Data Cleaning', ar: 'تنظيف البيانات' },
+        related: ['Python', 'pandas', 'NumPy', 'Excel'],
+        wave: 'M 0 65 Q 35 30, 70 58 T 140 48 T 210 56 T 280 40'
+      },
+      {
+        num: '02',
+        title: { en: 'Statistical Modeling', ar: 'النمذجة الإحصائية' },
+        related: ['SPSS', 'Excel', 'Regression'],
+        wave: 'M 0 70 Q 45 62, 85 42 T 175 34 T 280 22'
+      },
+      {
+        num: '03',
+        title: { en: 'ML & Automation', ar: 'تعلم الآلة والأتمتة' },
+        related: ['Python', 'pandas', 'NumPy', 'scikit-learn', 'Clustering', 'Time-Series Forecasting'],
+        wave: 'M 0 68 Q 30 22, 65 55 T 135 28 T 205 46 T 280 18'
+      },
+      {
+        num: '04',
+        title: { en: 'Executive Reporting', ar: 'التقارير التنفيذية' },
+        related: ['Excel', 'SPSS', 'Python', 'Time-Series Forecasting'],
+        wave: 'M 0 72 Q 55 58, 110 45 T 200 28 T 280 15'
+      }
+    ];
+
+    const DATA_TOOLS = ['Python', 'pandas', 'NumPy', 'scikit-learn', 'SPSS', 'Excel'];
+    const DATA_METHODS = ['Regression', 'Clustering', 'Time-Series Forecasting'];
+
+    const ARTICLES = [
+      {
+        year: '2025',
+        title: 'The Role of Health Cooperation in Building Aggregate Demand for Health Services',
+        journal: 'Hungarian Gerontology, 2025',
+        url: 'https://dea.lib.unideb.hu/items/e21ee9b9-5515-48a6-8469-169ed9766fb7',
+        citation: 'Kashmar, M. B. (2025). The Role of Health Cooperation in Building Aggregate Demand for Health Services. Hungarian Gerontology.'
+      },
+      {
+        year: '2024',
+        title: 'Health Cooperation in Light of Crises and Sanctions in Developing Countries (Case Study in Syria)',
+        journal: 'Hungarian Gerontology, 16(43), 3–32, 2024',
+        url: 'https://hdl.handle.net/2437/402641',
+        citation: 'Kashmar, M. B. (2024). Health Cooperation in Light of Crises and Sanctions in Developing Countries (Case Study in Syria). Hungarian Gerontology, 16(43), 3–32.'
+      },
+      {
+        year: '2024',
+        title: 'The Role of Workplace Designing and Equipping in Improving Workers\' Performance in the Industrial Sector: Manufacturing Clothes',
+        journal: 'World Academics Journal of Management, 12(2), 1–12, 2024',
+        url: 'https://wajm.isroset.org/index.php/j/article/view/134',
+        citation: 'Kashmar, M. B. (2024). The Role of Workplace Designing and Equipping in Improving Workers\' Performance in the Industrial Sector: Manufacturing Clothes. World Academics Journal of Management, 12(2), 1–12.'
+      }
+    ];
+
+    const CONFERENCES = [
+      {
+        year: '2025',
+        title: 'A New Precedent in Health Cooperation to Make an Assessment Model of Total Demand for Health Service',
+        venue: 'Gerontology Days 2025, University of Debrecen',
+        url: 'https://konferencia.unideb.hu/sites/default/files/upload_documents/final_finalprogram_english_gerontologyday_2025_nyiregyhaza.pdf#page=13',
+        abstract: 'https://dea.lib.unideb.hu/items/5adedf8e-9bb0-40dd-bb13-af2b62b37100',
+        details: 'Conference program & abstract, Hungarian Gerontology 17(44), 6–7',
+        citation: 'Kashmar, M. B. (2025). A New Precedent in Health Cooperation to Make an Assessment Model of Total Demand for Health Service. Gerontology Days 2025, University of Debrecen. Hungarian Gerontology, 17(44), 6–7.'
+      },
+      {
+        year: '2024',
+        title: 'Cooperation in the Health Sector and Its Social Implications in Light of the Increasing Demand for Health Services During Crises',
+        venue: 'Gerontology Days 2024, University of Debrecen and University of Malta',
+        url: 'https://dea.lib.unideb.hu/bitstreams/d77e8451-c92f-4382-a82c-46f617fc491d/download',
+        details: 'Conference abstract',
+        citation: 'Kashmar, M. B. (2024). Cooperation in the Health Sector and Its Social Implications in Light of the Increasing Demand for Health Services During Crises. Gerontology Days 2024, University of Debrecen and University of Malta.'
+      },
+      {
+        year: '2024',
+        title: 'A Proposed Model for Measuring Creativity Using Artificial Intelligence: A Case Study of Graduate Students in the College of Medicine',
+        venue: 'Creativity - Theory and Practice (2024)',
+        url: 'https://kockakor.hu/docs/EBook_CreaConf2024.pdf#page=39',
+        details: 'Book of abstracts, p. 37',
+        citation: 'Kashmar, M. B. (2024). A Proposed Model for Measuring Creativity Using Artificial Intelligence: A Case Study of Graduate Students in the College of Medicine. Creativity - Theory and Practice (2024), Book of abstracts, p. 37.'
+      }
+    ];
+
+    const DATA_CASE_STUDIES = [
+      {
+        title: { en: 'Forecasting demand for health services', ar: 'التنبؤ بالطلب على الخدمات الصحية' },
+        method: 'Python · Prophet',
+        detail: {
+          en: 'The study used time-series forecasting in Python to examine and predict demand for public health services in Latakia during the Syrian crisis.',
+          ar: 'استخدمت الدراسة التنبؤ بالسلاسل الزمنية عبر Python لتحليل الطلب على الخدمات الصحية العامة في اللاذقية والتنبؤ به خلال الأزمة السورية.'
+        },
+        sources: [ARTICLES[1], CONFERENCES[1]]
+      },
+      {
+        title: { en: 'Estimating aggregate demand for health services', ar: 'تقدير الطلب الكلي على الخدمات الصحية' },
+        method: 'Secondary data · Interviews',
+        detail: {
+          en: 'The study combined available secondary data with interviews and input from health specialists to propose a model for estimating demand across public and private providers.',
+          ar: 'جمعت الدراسة البيانات الثانوية المتاحة مع المقابلات ومدخلات خبراء الصحة لاقتراح نموذج يقدّر الطلب على الخدمات في القطاعين العام والخاص.'
+        },
+        sources: [ARTICLES[0], CONFERENCES[0]]
+      },
+      {
+        title: { en: 'Workplace design and employee performance', ar: 'تصميم بيئة العمل وأداء العاملين' },
+        method: 'Survey · Descriptive analysis',
+        detail: {
+          en: 'The study analysed questionnaire responses from 184 garment-industry workers to examine the relationship between workplace design, safety and job performance.',
+          ar: 'حلّلت الدراسة إجابات استبيان شمل 184 عاملاً في صناعة الألبسة لدراسة العلاقة بين تصميم مكان العمل والسلامة والأداء الوظيفي.'
+        },
+        sources: [ARTICLES[2]]
+      },
+      {
+        title: { en: 'Evaluating creativity in postgraduate medical education', ar: 'تقييم الإبداع لدى طلاب الدراسات العليا في الطب' },
+        method: '27 participants · AI-assisted assessment proposal',
+        detail: {
+          en: 'The conference abstract proposes an AI-assisted assessment model for creativity, based on a case study involving 27 postgraduate medical students at Tishreen University.',
+          ar: 'يقترح ملخص المؤتمر نموذجاً لتقييم الإبداع بمساعدة الذكاء الاصطناعي، استناداً إلى دراسة حالة شملت 27 طالب دراسات عليا في كلية الطب بجامعة تشرين.'
+        },
+        sources: [CONFERENCES[2]]
+      }
+    ];
+
+    /* ------------------------------------------------------------
+       3. STATE & ORBITAL ARC SWEEP ENGINE
+       ------------------------------------------------------------ */
+    let currentTheme = document.documentElement.dataset.theme;
+    let currentLang = 'en';
+    let activeDomain = 'fullstack';
+    let activeWorkflowIdx = 0;
+
+    document.getElementById('request-form').addEventListener('submit', async event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const button = form.querySelector('[type="submit"]');
+      if (button.disabled) return;
+      const fields = new FormData(form);
+      const name = fields.get('name').trim();
+      const email = fields.get('email').trim();
+      const details = fields.get('details').trim();
+      const timeline = fields.get('timeline').trim();
+      const type = form.elements.type.selectedOptions[0].textContent;
+      const feedback = document.getElementById('request-feedback');
+      function showFeedback(key) {
+        feedback.dataset.i18n = key;
+        feedback.textContent = t(key);
+      }
+      if (!name || !details) {
+        showFeedback('request_invalid');
+        return;
+      }
+      const subject = `${t('request_title')} — ${type}`;
+      const body = [
+        `${t('request_name')}: ${name}`,
+        `${t('request_email')}: ${email}`,
+        `${t('request_type')}: ${type}`,
+        ...(timeline ? [`${t('request_schedule')}: ${timeline}`] : []),
+        '',
+        details
+      ].join('\r\n');
+      button.disabled = true;
+      try {
+        const blocked = await window.checkProjectDraft([email, fields.get('type'), details]);
+        if (blocked) {
+          showFeedback(blocked);
+          return;
+        }
+        showFeedback('request_prepared');
+        window.location.href = `${form.action}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || key;
+    }
+
+    const rail = document.querySelector('.glass-rail');
+    const tabs = Array.from(rail.querySelectorAll('[role="tab"]'));
+    const panel = document.getElementById('content-stage');
+
+    function setActiveDomain(domain) {
+      const next = tabs.findIndex(tab => tab.dataset.domain === domain);
+      if (next < 0) return;
+      const previous = tabs.findIndex(tab => tab.dataset.domain === activeDomain);
+      activeDomain = domain;
+      rail.style.setProperty('--rail-position', `${12.5 + next * 25}%`);
+      const direction = currentLang === 'ar' ? -1 : 1;
+      panel.style.setProperty('--stage-offset', `${Math.sign(next - previous) * direction * 24}px`);
+      panel.setAttribute('aria-labelledby', tabs[next].id);
+      tabs.forEach((tab, index) => {
+        tab.classList.toggle('active', index === next);
+        tab.setAttribute('aria-selected', String(index === next));
+        tab.tabIndex = index === next ? 0 : -1;
+      });
+      renderStage();
+    }
+
+    rail.addEventListener('keydown', event => {
+      const index = tabs.indexOf(event.target);
+      if (index < 0) return;
+      let next;
+      if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = tabs.length - 1;
+      else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        const step = (event.key === 'ArrowRight' ? 1 : -1) * (currentLang === 'ar' ? -1 : 1);
+        next = (index + step + tabs.length) % tabs.length;
+      } else return;
+      event.preventDefault();
+      tabs[next].focus();
+      setActiveDomain(tabs[next].dataset.domain);
+    });
+
+    /* ------------------------------------------------------------
+       4. STAGE RENDERERS
+       ------------------------------------------------------------ */
+    function renderStage() {
+      const stage = document.getElementById('content-stage');
+      if (!stage) return;
+
+      if (activeDomain === 'fullstack') stage.innerHTML = buildFullStackStage();
+      else if (activeDomain === 'data') stage.innerHTML = buildDataStage();
+      else if (activeDomain === 'research') stage.innerHTML = buildResearchStage();
+      else if (activeDomain === 'conferences') stage.innerHTML = buildConferencesStage();
+
+      stage.classList.remove('stage-reveal');
+      void stage.offsetWidth;
+      stage.classList.add('stage-reveal');
+
+      attachTiltHandlers();
+    }
+
+    /* --- DOMAIN 1: FULL-STACK --- */
+    function buildFullStackStage() {
+      return `
+        <div class="space-y-9">
+          <div class="text-center sm:text-start">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-main">${t('fs_title')}</h2>
+            <p class="text-sm text-sub mt-1">${t('fs_sub')}</p>
+          </div>
+
+          <!-- GitHub projects grid -->
+          <div class="space-y-4">
+            <h3 class="text-xs font-mono font-semibold uppercase tracking-widest text-violet">${t('sec_projects')}</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              ${PROJECTS.map((p, idx) => `
+                <article onclick="openProjectModal('${p.id}')"
+                         class="glass-card glass-interactive tilt-card stagger-item rounded-2xl p-5 flex flex-col justify-between cursor-pointer group"
+                         style="animation-delay: ${idx * 65}ms;">
+                  <div class="mouse-glow"></div>
+                  <div class="relative z-10">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                      <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-lg"
+                            style="background: var(--accent-violet-soft); color: var(--accent-violet);">0${idx + 1}</span>
+                      <span class="text-[11px] font-semibold text-mint truncate">${p.role[currentLang]}</span>
+                    </div>
+                    <h4 class="font-display font-bold text-base text-main group-hover:text-violet transition mb-2">${p.title[currentLang]}</h4>
+                    <p class="text-xs sm:text-[13px] text-sub leading-relaxed line-clamp-3 mb-4">${p.desc[currentLang]}</p>
+                  </div>
+                  <div class="relative z-10 pt-3 border-t border-soft flex items-center justify-between gap-2">
+                    <div class="flex flex-wrap gap-1.5">
+                      ${p.tags.slice(0, 3).map(tag => `
+                        <span class="font-mono text-[10px] px-2 py-0.5 rounded-md border"
+                              style="background: var(--pill-bg); border-color: var(--glass-outline); color: var(--text-secondary);">${tag}</span>
+                      `).join('')}
+                    </div>
+                    <span class="text-xs font-bold text-violet shrink-0">${currentLang === 'en' ? '→' : '←'}</span>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Experience Cards -->
+          <div class="space-y-4">
+            <h3 class="text-xs font-mono font-semibold uppercase tracking-widest text-mint">${t('sec_exp')}</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              ${EXPERIENCE.map((exp, idx) => `
+                <div class="glass-card glass-interactive stagger-item rounded-2xl p-6 space-y-2" style="animation-delay: ${120 + idx * 70}ms;">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h4 class="font-display font-bold text-base text-main">${exp.role[currentLang]}</h4>
+                    <span class="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-lg"
+                          style="background: var(--accent-mint-soft); color: var(--accent-mint);">${exp.period[currentLang]}</span>
+                  </div>
+                  <div class="text-xs font-semibold text-violet">${exp.org[currentLang]}</div>
+                  <p class="text-xs sm:text-sm text-sub leading-relaxed">${exp.desc[currentLang]}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Categorized Tech Stack Pills -->
+          <div class="space-y-4">
+            <h3 class="text-xs font-mono font-semibold uppercase tracking-widest text-violet">${t('sec_stack')}</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              ${TECH_STACK.map((grp, idx) => `
+                <div class="glass-card stagger-item rounded-2xl p-5 space-y-3" style="animation-delay: ${160 + idx * 60}ms;">
+                  <h4 class="font-display font-bold text-sm text-main">${grp.title[currentLang]}</h4>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${grp.items.map(item => `
+                      <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg border"
+                            style="background: var(--pill-bg); border-color: var(--glass-outline); color: var(--text-primary);">${item}</span>
+                    `).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* --- DOMAIN 2: DATA ANALYSIS --- */
+    function buildDataStage() {
+      const currentStep = DATA_WORKFLOW[activeWorkflowIdx];
+      const activeSet = new Set(currentStep.related);
+
+      return `
+        <div class="space-y-8">
+          <div class="text-center sm:text-start">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-main">${t('data_title')}</h2>
+            <p class="text-sm text-sub mt-1">${t('data_sub')}</p>
+          </div>
+
+          <!-- Overview Card + Animated Mini SVG Data-Wave Card -->
+          <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+            <div class="lg:col-span-3 glass-card stagger-item rounded-2xl p-6 space-y-4">
+              <div class="flex flex-wrap gap-2">
+                <span class="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-lg"
+                      style="background: var(--accent-mint-soft); color: var(--accent-mint);">
+                  ${currentLang === 'en' ? '3 Years Freelance Data Analyst' : 'محلل بيانات مستقل — 3 سنوات'}
+                </span>
+                <span class="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-lg"
+                      style="background: var(--accent-violet-soft); color: var(--accent-violet);">
+                  ${currentLang === 'en' ? 'Assistant Lecturer • Hama University' : 'مدرس مهندس في جامعة حماة'}
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm text-sub leading-relaxed">
+                ${currentLang === 'en'
+                  ? 'Cleaned and prepared complex datasets, performed statistical analysis in SPSS, built executive Excel reports, automated Python data workflows, and applied machine learning for prediction, classification, and pattern detection—while teaching undergraduate mathematics and statistical analysis at Hama University.'
+                  : 'تنظيف وتجهيز مجموعات البيانات، إجراء التحليل الإحصائي باستخدام SPSS، إعداد تقارير Excel التنفيذية، أتمتة مسارات التحليل عبر Python، وتطبيق تعلم الآلة للتنبؤ والتصنيف واكتشاف الأنماط—إلى جانب تدريس الرياضيات والتحليل الإحصائي لطلاب جامعة حماة.'}
+              </p>
+            </div>
+
+            <!-- Sleek Mini Animated SVG Data-Wave Card -->
+            <div class="lg:col-span-2 glass-card stagger-item rounded-2xl p-5 flex flex-col justify-between" style="animation-delay: 80ms;">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-mono text-[11px] font-semibold text-violet">${t('wave_caption')}</span>
+                <span id="wave-step-badge" class="font-mono text-[11px] font-bold text-mint">${currentStep.num} • ${currentStep.title[currentLang]}</span>
+              </div>
+              <svg viewBox="0 0 280 90" class="w-full h-24 overflow-visible">
+                <defs>
+                  <linearGradient id="waveStrokeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="var(--accent-violet)" />
+                    <stop offset="50%" stop-color="var(--accent-sky)" />
+                    <stop offset="100%" stop-color="var(--accent-mint)" />
+                  </linearGradient>
+                  <linearGradient id="waveFillGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="var(--accent-mint)" stop-opacity="0.28" />
+                    <stop offset="100%" stop-color="var(--accent-violet)" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <!-- Subtle Grid Lines -->
+                <line x1="0" y1="25" x2="280" y2="25" stroke="var(--divider)" stroke-dasharray="3 4" />
+                <line x1="0" y1="55" x2="280" y2="55" stroke="var(--divider)" stroke-dasharray="3 4" />
+                <line x1="0" y1="82" x2="280" y2="82" stroke="var(--divider)" />
+                <!-- Animated Wave Path -->
+                <path id="data-wave-fill" d="${currentStep.wave} L 280 86 L 0 86 Z" fill="url(#waveFillGrad)" style="transition: d 0.55s cubic-bezier(0.22, 1, 0.36, 1);" />
+                <path id="data-wave-line" d="${currentStep.wave}" fill="none" stroke="url(#waveStrokeGrad)" stroke-width="3.2" stroke-linecap="round" style="transition: d 0.55s cubic-bezier(0.22, 1, 0.36, 1);" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Interactive 4-Step Analytics Workflow -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-xs font-mono font-semibold uppercase tracking-widest text-violet">${t('workflow_title')}</h3>
+              <span class="text-xs text-dim">${t('workflow_hint')}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+              ${DATA_WORKFLOW.map((w, idx) => `
+                <button type="button" onclick="selectWorkflowStep(${idx})"
+                        class="workflow-step ${idx === activeWorkflowIdx ? 'active' : ''} stagger-item rounded-2xl p-4 text-start flex flex-col gap-1.5"
+                        style="animation-delay: ${idx * 60}ms;">
+                  <span class="font-mono text-xs font-bold text-mint">${w.num}</span>
+                  <span class="font-display font-bold text-sm text-main">${w.title[currentLang]}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <section aria-labelledby="data-case-heading" class="space-y-4">
+            <h3 id="data-case-heading" class="font-display font-bold text-xl text-main">${currentLang === 'ar' ? 'دراسات حالة تطبيقية' : 'Applied Analytics Case Studies'}</h3>
+            <p class="text-sub">${currentLang === 'ar'
+              ? 'أمثلة من أبحاث وملخصات مؤتمرات شاركت في تأليفها، مع البيانات والمنهج وروابط المصادر.'
+              : 'Examples from research and conference abstracts I co-authored, with the data, methods and original sources.'}</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              ${DATA_CASE_STUDIES.map(study => `
+                <article class="glass-card rounded-2xl p-6 space-y-3">
+                  <h4 class="font-display font-bold text-lg text-main">${study.title[currentLang]}</h4>
+                  <div class="text-sm font-semibold text-violet" dir="ltr">${study.method}</div>
+                  <p class="text-sub leading-relaxed">${study.detail[currentLang]}</p>
+                  <div class="flex flex-wrap gap-2">
+                    ${study.sources.map(source => `<a class="profile-link" title="${source.title}" href="${source.abstract || source.url}" target="_blank" rel="noopener">${source.journal ? (currentLang === 'ar' ? 'المقال المنشور' : 'Journal article') : (currentLang === 'ar' ? 'ملخص المؤتمر' : 'Conference abstract')} · ${source.year}</a>`).join('')}
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- Tools & Methods Bento Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="glass-card stagger-item rounded-2xl p-6 space-y-3.5" style="animation-delay: 140ms;">
+              <h4 class="font-display font-bold text-sm text-main">${t('tools_title')}</h4>
+              <div class="flex flex-wrap gap-2">
+                ${DATA_TOOLS.map(tool => `
+                  <span data-tool-name="${tool}" class="tool-chip ${activeSet.has(tool) ? 'highlighted' : ''} font-mono text-xs font-medium px-3 py-1.5 rounded-xl">${tool}</span>
+                `).join('')}
+              </div>
+            </div>
+            <div class="glass-card stagger-item rounded-2xl p-6 space-y-3.5" style="animation-delay: 180ms;">
+              <h4 class="font-display font-bold text-sm text-main">${t('methods_title')}</h4>
+              <div class="flex flex-wrap gap-2">
+                ${DATA_METHODS.map(m => `
+                  <span data-tool-name="${m}" class="tool-chip ${activeSet.has(m) ? 'highlighted' : ''} font-mono text-xs font-medium px-3 py-1.5 rounded-xl">${m}</span>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectWorkflowStep(idx) {
+      activeWorkflowIdx = idx;
+      const step = DATA_WORKFLOW[idx];
+      const activeSet = new Set(step.related);
+
+      document.querySelectorAll('.workflow-step').forEach((el, i) => {
+        el.classList.toggle('active', i === idx);
+      });
+      document.querySelectorAll('.tool-chip').forEach((chip) => {
+        chip.classList.toggle('highlighted', activeSet.has(chip.getAttribute('data-tool-name')));
+      });
+
+      const line = document.getElementById('data-wave-line');
+      const fill = document.getElementById('data-wave-fill');
+      const badge = document.getElementById('wave-step-badge');
+      if (line) line.setAttribute('d', step.wave);
+      if (fill) fill.setAttribute('d', `${step.wave} L 280 86 L 0 86 Z`);
+      if (badge) badge.textContent = `${step.num} • ${step.title[currentLang]}`;
+    }
+
+    /* --- DOMAIN 3: RESEARCH --- */
+    function buildResearchStage() {
+      return `
+        <div class="space-y-7">
+          <div class="text-center sm:text-start">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-main">${t('res_title')}</h2>
+            <p class="text-sm text-sub mt-1">${t('res_sub')}</p>
+          </div>
+
+          <!-- Academic Profile Header Card (ORCID + Education + Languages) -->
+          <div class="glass-card stagger-item rounded-2xl p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-soft">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center font-mono font-bold text-xs text-white shrink-0"
+                     style="background: linear-gradient(135deg, var(--accent-violet), var(--accent-mint));">iD</div>
+                <div>
+                  <div class="text-[11px] font-mono text-dim">ORCID Academic Identifier</div>
+                  <div class="font-mono text-sm sm:text-base font-bold text-main" dir="ltr">0009-0005-0914-3678</div>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="copyToClipboard('0009-0005-0914-3678', currentLang === 'en' ? 'ORCID copied!' : 'تم نسخ معرّف ORCID!')"
+                        class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition hover:scale-[1.02]"
+                        style="background: var(--pill-bg); border-color: var(--glass-outline); color: var(--text-primary);">${t('copy_orcid')}</button>
+                <a href="https://orcid.org/0009-0005-0914-3678" target="_blank" rel="noopener"
+                   class="px-3.5 py-2 rounded-xl text-xs font-bold text-white transition hover:opacity-95"
+                   style="background: linear-gradient(135deg, var(--accent-violet), var(--accent-mint));">${t('open_orcid')} ↗</a>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+              <div>
+                <span class="font-mono text-[11px] font-bold text-violet uppercase">${t('edu_label')}:</span>
+                <p class="text-main font-medium mt-0.5">${t('edu_val')}</p>
+              </div>
+              <div>
+                <span class="font-mono text-[11px] font-bold text-mint uppercase">${t('lang_label')}:</span>
+                <p class="text-sub font-medium mt-0.5">${t('lang_val')}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Published Journal Articles -->
+          <div class="space-y-4">
+            ${ARTICLES.map((art, i) => `
+              <article class="glass-card glass-interactive stagger-item rounded-2xl p-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4" style="animation-delay: ${80 + i * 70}ms;">
+                <div class="space-y-2 flex-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded-lg"
+                          style="background: var(--accent-violet-soft); color: var(--accent-violet);">${art.year}</span>
+                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-lg"
+                          style="background: var(--accent-mint-soft); color: var(--accent-mint);">${t('journal_badge')}</span>
+                  </div>
+                  <h3 class="font-display font-bold text-base sm:text-lg text-main leading-snug" dir="ltr">${art.title}</h3>
+                  <p class="font-mono text-xs text-sub" dir="ltr">${art.journal}</p>
+                  <a class="profile-link" href="${art.url}" target="_blank" rel="noopener">${t('view_source')}</a>
+                </div>
+                <button onclick="copyCitation('journal', ${i})"
+                        class="px-3.5 py-2 rounded-xl text-xs font-semibold border shrink-0 self-start transition hover:scale-[1.03]"
+                        style="background: var(--pill-bg); border-color: var(--glass-outline); color: var(--text-primary);">
+                  ${t('copy_citation')}
+                </button>
+              </article>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /* --- DOMAIN 4: CONFERENCES --- */
+    function buildConferencesStage() {
+      return `
+        <div class="space-y-7">
+          <div class="text-center sm:text-start">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-main">${t('conf_title')}</h2>
+            <p class="text-sm text-sub mt-1">${t('conf_sub')}</p>
+          </div>
+
+          <!-- Glowing Frosted-Glass Timeline -->
+          <div class="relative pl-7 sm:pl-9 rtl:pl-0 rtl:pr-7 sm:rtl:pr-9 space-y-5">
+            <div class="absolute top-3 bottom-3 left-2.5 sm:left-3 rtl:left-auto rtl:right-2.5 sm:rtl:right-3 w-[2px] rounded-full"
+                 style="background: linear-gradient(180deg, var(--accent-violet), var(--accent-mint)); opacity: 0.7;"></div>
+
+            ${CONFERENCES.map((conf, i) => `
+              <article class="relative glass-card glass-interactive stagger-item rounded-2xl p-6" style="animation-delay: ${i * 80}ms;">
+                <span class="absolute -left-[25px] sm:-left-[30px] rtl:left-auto rtl:-right-[25px] sm:rtl:-right-[30px] top-7 w-3.5 h-3.5 rounded-full border-2"
+                      style="background: var(--bg-canvas); border-color: var(--accent-mint); box-shadow: 0 0 12px var(--accent-mint);"></span>
+
+                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                  <div class="space-y-2 flex-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded-lg"
+                            style="background: var(--accent-violet-soft); color: var(--accent-violet);">${conf.year}</span>
+                      <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-lg"
+                            style="background: var(--accent-mint-soft); color: var(--accent-mint);">${t('conf_badge')}</span>
+                    </div>
+                    <h3 class="font-display font-bold text-base sm:text-lg text-main leading-snug" dir="ltr">${conf.title}</h3>
+                    <div class="text-xs sm:text-sm font-semibold text-violet" dir="ltr">${conf.venue}</div>
+                    <p class="font-mono text-xs text-sub" dir="ltr">${conf.details}</p>
+                    <a class="profile-link" href="${conf.url}" target="_blank" rel="noopener">${t('view_source')}</a>
+                    ${conf.abstract ? `<a class="profile-link" href="${conf.abstract}" target="_blank" rel="noopener">${currentLang === 'ar' ? 'عرض الملخص' : 'View abstract'}</a>` : ''}
+                  </div>
+                  <button onclick="copyCitation('conference', ${i})"
+                          class="px-3.5 py-2 rounded-xl text-xs font-semibold border shrink-0 self-start transition hover:scale-[1.03]"
+                          style="background: var(--pill-bg); border-color: var(--glass-outline); color: var(--text-primary);">
+                    ${t('copy_citation')}
+                  </button>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /* ------------------------------------------------------------
+       5. 3D MOUSE-FOLLOW GLOW & TILT FOR PROJECT CARDS
+       ------------------------------------------------------------ */
+    function attachTiltHandlers() {
+      document.querySelectorAll('.tilt-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const rx = ((y / rect.height) - 0.5) * -6;
+          const ry = ((x / rect.width) - 0.5) * 6;
+          card.style.setProperty('--mx', `${x}px`);
+          card.style.setProperty('--my', `${y}px`);
+          card.style.transform = `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+        });
+      });
+    }
+
+    /* ------------------------------------------------------------
+       6. PROJECT MODAL
+       ------------------------------------------------------------ */
+    const modalEl = document.getElementById('project-modal');
+    const modalBody = document.getElementById('modal-body');
+
+    function openProjectModal(projectId) {
+      const p = PROJECTS.find(item => item.id === projectId);
+      if (!p) return;
+      modalBody.innerHTML = `
+        <div class="space-y-5">
+          <div>
+            <span class="inline-block font-mono text-[11px] font-semibold px-2.5 py-1 rounded-lg mb-2.5"
+                  style="background: var(--accent-mint-soft); color: var(--accent-mint);">${p.role[currentLang]}</span>
+            <h3 class="font-display text-xl sm:text-2xl font-extrabold text-main">${p.title[currentLang]}</h3>
+          </div>
+          <p class="text-sm text-sub leading-relaxed">${p.desc[currentLang]}</p>
+          <div class="flex flex-wrap gap-2">
+            ${p.tags.map(tag => `
+              <span class="font-mono text-xs px-3 py-1 rounded-xl border"
+                    style="background: var(--pill-bg); border-color: var(--glass-outline); color: var(--text-primary);">${tag}</span>
+            `).join('')}
+          </div>
+          <div class="pt-3 border-t border-soft">
+            <a href="${p.github}" target="_blank" rel="noopener"
+               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white shadow-sm transition hover:opacity-95"
+               style="background: linear-gradient(135deg, var(--accent-violet), var(--accent-mint));">
+              <span>${t('view_github')}</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+      `;
+      modalEl.classList.remove('hidden');
+      modalEl.classList.add('flex');
+    }
+
+    function closeModal() {
+      modalEl.classList.add('hidden');
+      modalEl.classList.remove('flex');
+    }
+
+    document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+    modalEl.addEventListener('click', (e) => { if (e.target === modalEl) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+    /* ------------------------------------------------------------
+       7. CLIPBOARD (iFrame-Safe) & TOAST
+       ------------------------------------------------------------ */
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      toast.classList.remove('translate-y-16', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-16', 'opacity-0');
+      }, 2400);
+    }
+
+    function copyToClipboard(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(msg || (currentLang === 'en' ? 'Copied!' : 'تم النسخ!'));
+      } catch (e) {
+        showToast(currentLang === 'en' ? 'Unable to copy' : 'تعذّر النسخ');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copyCitation(type, idx) {
+      const list = type === 'journal' ? ARTICLES : CONFERENCES;
+      if (list[idx]) {
+        copyToClipboard(list[idx].citation, currentLang === 'en' ? 'Citation copied!' : 'تم نسخ الاقتباس!');
+      }
+    }
+
+    /* ------------------------------------------------------------
+       8. THEME & LANGUAGE SWITCHERS
+       ------------------------------------------------------------ */
+    const SUN_SVG = '<svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>';
+    const MOON_SVG = '<svg class="w-4 h-4 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>';
+
+    document.getElementById('theme-btn').addEventListener('click', () => {
+      currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', currentTheme);
+      const iconWrap = document.getElementById('theme-icon');
+      iconWrap.style.transform = 'rotate(180deg) scale(0.8)';
+      setTimeout(() => {
+        iconWrap.innerHTML = currentTheme === 'light' ? SUN_SVG : MOON_SVG;
+        iconWrap.style.transform = 'rotate(0deg) scale(1)';
+      }, 140);
+      const label = document.getElementById('theme-label');
+      label.setAttribute('data-i18n', currentTheme === 'light' ? 'theme_light' : 'theme_dark');
+      label.textContent = t(currentTheme === 'light' ? 'theme_light' : 'theme_dark');
+    });
+
+    document.getElementById('lang-btn').addEventListener('click', () => {
+      currentLang = currentLang === 'en' ? 'ar' : 'en';
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[currentLang][key]) el.textContent = I18N[currentLang][key];
+      });
+      renderStage();
+    });
+
+    /* ------------------------------------------------------------
+       9. BIND ORBITAL BUTTONS & INITIALIZE
+       ------------------------------------------------------------ */
+    document.querySelectorAll('[data-domain]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setActiveDomain(btn.getAttribute('data-domain'));
+      });
+    });
+
+    window.addEventListener('load', () => {
+      setActiveDomain(activeDomain);
+    });
+  </script>
+  <script type="module" src="./energy-field.mjs"></script>
+</body>
+</html>
