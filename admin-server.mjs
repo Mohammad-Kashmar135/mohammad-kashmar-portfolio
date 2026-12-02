@@ -28,7 +28,7 @@ function call(path, options = {}, token) {
   headers.set('apikey', publishableKey);
   if (token) headers.set('Authorization', 'Bearer ' + token);
   if (options.body) headers.set('Content-Type', 'application/json');
-  return fetch(supabase + path, { ...options, headers, redirect: 'error' });
+  return fetch(supabase + path, { ...options, headers, redirect: 'manual' });
 }
 
 function isOwner(user) {
@@ -73,7 +73,10 @@ async function login(request) {
     body: JSON.stringify({ email: ownerEmail, password: input.password })
   });
   if (response.status === 429) return json({ error: 'rate_limit' }, 429);
-  if (response.status >= 500) return json({ error: 'upstream' }, 503);
+  if (response.status >= 500) {
+    console.error('portfolio_auth_status', response.status);
+    return json({ error: 'upstream' }, 503);
+  }
   if (!response.ok) return json({ error: 'login' }, 401);
   const session = await response.json();
   const token = session.access_token;
@@ -152,7 +155,8 @@ export default {
       return new Response(request.method === 'HEAD' ? null : asset.body, {
         headers: { ...securityHeaders, 'Content-Type': asset.type }
       });
-    } catch {
+    } catch (error) {
+      console.error('portfolio_admin_upstream', error instanceof Error ? error.message : 'Unknown runtime error');
       return json({ error: 'upstream' }, 503);
     }
   }
