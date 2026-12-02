@@ -1,21 +1,15 @@
-const base = 'https://ajqoqwtfjoryfyszyapq.supabase.co';
-const key = 'sb_publishable_4wNSyyiwKzIVTm3iLqbEBQ_JmKdGV6q';
 const select = id => document.getElementById(id);
-const owner = 'mohammad.b.kashmar@gmail.com';
 const labels = {new:'جديد', reviewing:'قيد المراجعة', contacted:'تم التواصل', accepted:'مقبول', closed:'مغلق', spam:'مزعج'};
 const day = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Damascus', dateStyle:'short'});
-let token = '';
 let offset = 0;
+const hostedAdmin = 'https://mohammad-kashmar-portfolio.racingsloth24.chatgpt.site/admin.html';
 
 async function api(path, options = {}) {
-  const response = await fetch(base + path, {
+  const response = await fetch('/api/admin/' + path, {
     ...options,
-    headers: {
-      apikey: key,
-      'Content-Type': 'application/json',
-      ...(token ? {Authorization: 'Bearer ' + token} : {}),
-      ...options.headers
-    }
+    credentials: 'same-origin',
+    cache: 'no-store',
+    headers: options.body ? {'Content-Type': 'application/json'} : {}
   });
   if (!response.ok) throw new Error('HTTP ' + response.status);
   return response.status === 204 ? null : response.json();
@@ -29,12 +23,13 @@ function append(parent, tag, content) {
 }
 
 async function stats() {
-  const since = new Date(Date.now() - 31 * 86400000).toISOString();
   const rows = [];
-  for (let offset = 0; ; offset += 500) {
-    const batch = await api('/rest/v1/visitor_events?select=created_at,session_id,referrer,country_code,device_type,language,page_path&created_at=gte.' + since + '&order=id&limit=500&offset=' + offset);
+  let cursor = 0;
+  for (;;) {
+    const batch = await api('visits?cursor=' + cursor);
     rows.push(...batch);
     if (batch.length < 500) break;
+    cursor = batch.at(-1).id;
   }
   const today = day.format(new Date());
   const month = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Damascus', year:'numeric', month:'2-digit'});
@@ -54,7 +49,7 @@ async function stats() {
 }
 
 async function requests() {
-  const rows = await api('/rest/v1/project_requests?select=id,created_at,name,email,project_type,budget,timeline,message,status&order=created_at.desc,id.desc&limit=25&offset=' + offset);
+  const rows = await api('requests?cursor=' + offset);
   if (!rows.length && offset === 0) append(select('requests'), 'p', 'لا توجد طلبات بعد.');
   offset += rows.length;
   select('more').hidden = rows.length < 25;
@@ -73,8 +68,8 @@ async function requests() {
     control.onchange = async () => {
       control.disabled = true;
       try {
-        await api('/rest/v1/project_requests?id=eq.' + encodeURIComponent(row.id), {
-          method:'PATCH', body:JSON.stringify({status:control.value, updated_at:new Date().toISOString()})
+        await api('requests', {
+          method:'PATCH', body:JSON.stringify({id:row.id,status:control.value})
         });
         row.status = control.value;
       } catch {
@@ -85,6 +80,15 @@ async function requests() {
   }
 }
 
+async function showDashboard() {
+  offset = 0;
+  select('requests').replaceChildren();
+  await Promise.all([stats(), requests()]);
+  select('login').hidden = true;
+  select('dashboard').hidden = false;
+  select('status').textContent = '';
+}
+
 select('login').onsubmit = async event => {
   event.preventDefault();
   const form = event.currentTarget;
@@ -92,23 +96,15 @@ select('login').onsubmit = async event => {
   const button = form.querySelector('button');
   button.disabled = true;
   try {
-    const email = fields.get('email').trim().toLowerCase();
-    if (email !== owner) throw new Error('Access denied');
-    const session = await api('/auth/v1/token?grant_type=password', {
-      method:'POST', body:JSON.stringify({email, password:fields.get('password')})
+    await api('login', {
+      method:'POST', body:JSON.stringify({password:fields.get('password')})
     });
-    if (session.user.email.toLowerCase() !== owner || !session.user.email_confirmed_at) throw new Error('Access denied');
-    token = session.access_token;
-    offset = 0;
-    select('requests').replaceChildren();
-    await Promise.all([stats(), requests()]);
     form.reset();
-    form.hidden = true;
-    select('dashboard').hidden = false;
-    select('status').textContent = '';
-  } catch {
-    token = '';
-    select('status').textContent = 'تعذّر الدخول أو تحميل البيانات. تحقق من حساب الإدارة وحاول مرة أخرى.';
+    await showDashboard();
+  } catch (error) {
+    select('status').textContent = error.message === 'HTTP 429'
+      ? 'محاولات كثيرة. جرّب بعد قليل.'
+      : 'تعذّر الدخول أو تحميل البيانات. تحقق من حساب الإدارة وحاول مرة أخرى.';
   } finally { button.disabled = false; }
 };
 
@@ -118,8 +114,40 @@ select('more').onclick = async () => {
   catch { select('status').textContent = 'تعذّر تحميل الطلبات. حاول مجددًا.'; }
   finally { select('more').disabled = false; }
 };
-select('logout').onclick = () => {
-  const logout = api('/auth/v1/logout', {method:'POST'});
-  token = '';
-  logout.catch(() => {}).finally(() => location.reload());
+select('logout').onclick = async () => {
+  select('logout').disabled = true;
+  try {
+    await api('logout', {method:'POST'});
+    location.reload();
+  } catch {
+    select('status').textContent = 'تعذّر تسجيل الخروج. حاول مجددًا.';
+    select('logout').disabled = false;
+  }
 };
+
+function setTheme(dark) {
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  select('theme').textContent = dark ? 'الوضع النهاري' : 'الوضع الليلي';
+  select('theme').setAttribute('aria-pressed', String(dark));
+}
+
+setTheme(matchMedia('(prefers-color-scheme: dark)').matches);
+select('theme').onclick = () => setTheme(document.documentElement.dataset.theme !== 'dark');
+
+async function initialize() {
+  if (location.hostname.endsWith('.github.io')) {
+    const link = append(select('status'), 'a', 'متابعة إلى لوحة الإدارة');
+    link.href = hostedAdmin;
+    location.replace(hostedAdmin);
+    return;
+  }
+  try {
+    await api('session');
+    await showDashboard();
+  } catch (error) {
+    select('login').hidden = false;
+    select('status').textContent = error.message === 'HTTP 401' ? '' : 'تعذّر التحقق من الجلسة. حاول مرة أخرى.';
+  }
+}
+
+initialize();

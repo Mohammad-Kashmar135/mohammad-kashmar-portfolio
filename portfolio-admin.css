@@ -1,0 +1,14 @@
+[hidden] { display: none !important; }
+main { position: relative; z-index: 1; width: min(65rem, 100%); margin: auto; padding: 2rem clamp(1rem, 4vw, 2rem); }
+.admin-header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; }
+section, form, .admin-header, article { border-radius: 1.25rem; padding: clamp(1rem, 4vw, 1.75rem); margin-block: 1rem; }
+.admin-login { display: grid; gap: 1rem; max-width: 32rem; margin-inline: auto; }
+h1 { margin-block: 2rem 1rem; font-size: clamp(2rem, 5vw, 3rem); }
+h2 { font-size: 1.25rem; margin-block: 0 .75rem; }
+label { display: grid; gap: .5rem; }
+input, select { font: inherit; padding: .5rem .75rem; border: 1px solid var(--glass-outline); border-radius: .65rem; background: var(--glass-bg-strong); color: var(--text-primary); min-width: 0; }
+button { font: inherit; cursor: pointer; }
+button:disabled { opacity: .65; cursor: wait; }
+li, p { overflow-wrap: anywhere; white-space: pre-wrap; }
+article { border: 1px solid var(--glass-outline); background: var(--glass-bg-strong); }
+:focus-visible { outline: 2px solid var(--accent-violet); outline-offset: 3px; }
