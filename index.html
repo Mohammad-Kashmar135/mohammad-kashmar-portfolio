@@ -5,10 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mohammad Bassam Kashmar | Full-Stack, Data Analysis & Research</title>
 
-  <!-- Google Fonts: Plus Jakarta Sans, Space Grotesk (EN), Cairo (AR), JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="./assets/fonts/plusjakartasans-d8c30647ab.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/spacegrotesk-98a0d4ac28.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./portfolio-fonts.css">
 
 
   <style>
@@ -109,6 +108,7 @@
       pointer-events: none;
       z-index: 0;
       overflow: hidden;
+      contain: strict;
     }
 
     @keyframes auroraFloat1 {
@@ -183,7 +183,6 @@
     /* 3D Mouse-Follow Glow & Tilt for Project Bento Cards */
     .tilt-card {
       transform-style: preserve-3d;
-      will-change: transform;
       overflow: hidden;
     }
     .tilt-card .mouse-glow {
@@ -1469,18 +1468,29 @@
        5. 3D MOUSE-FOLLOW GLOW & TILT FOR PROJECT CARDS
        ------------------------------------------------------------ */
     function attachTiltHandlers() {
+      if (!matchMedia('(hover: hover) and (pointer: fine)').matches ||
+          matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       document.querySelectorAll('.tilt-card').forEach((card) => {
+        let frame = 0;
+        let point;
         card.addEventListener('mousemove', (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-          const rx = ((y / rect.height) - 0.5) * -6;
-          const ry = ((x / rect.width) - 0.5) * 6;
-          card.style.setProperty('--mx', `${x}px`);
-          card.style.setProperty('--my', `${y}px`);
-          card.style.transform = `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
+          point = { x: e.clientX, y: e.clientY };
+          if (frame) return;
+          frame = requestAnimationFrame(() => {
+            frame = 0;
+            const rect = card.getBoundingClientRect();
+            const x = point.x - rect.left;
+            const y = point.y - rect.top;
+            const rx = ((y / rect.height) - 0.5) * -6;
+            const ry = ((x / rect.width) - 0.5) * 6;
+            card.style.setProperty('--mx', `${x}px`);
+            card.style.setProperty('--my', `${y}px`);
+            card.style.transform = `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
+          });
         });
         card.addEventListener('mouseleave', () => {
+          cancelAnimationFrame(frame);
+          frame = 0;
           card.style.transform = '';
         });
       });
@@ -1614,7 +1624,7 @@
       setActiveDomain(activeDomain);
     });
   </script>
-  <script src="./load-energy.js" defer></script>
+  <script src="./load-energy.js?v=2" defer></script>
   <script src="./portfolio-requests.js"></script>
 </body>
 </html>

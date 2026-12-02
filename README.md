@@ -55,6 +55,13 @@ python -m http.server 8080
 
 Then open `http://localhost:8080`.
 
+The committed CSS, fonts, and Three.js bundle are ready to serve. After changing utility classes or the animated background, rebuild the assets:
+
+```bash
+npm ci
+npm run build
+```
+
 ## Contact
 
 - Email: [Mohammad.b.kashmar@gmail.com](mailto:Mohammad.b.kashmar@gmail.com)

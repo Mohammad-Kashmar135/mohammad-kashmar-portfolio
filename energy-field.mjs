@@ -2,6 +2,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.m
 
 const canvas = document.getElementById('energy-field');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const mobileScreen = matchMedia('(max-width: 700px)');
 
 function mountEnergyField() {
   let renderer;
@@ -52,11 +53,12 @@ function mountEnergyField() {
   let scrollOffset = 0;
   let width = 24;
   let frame = 0;
+  let lastFrameTime = 0;
 
   function resize() {
     const w = canvas.clientWidth;
     const h = Math.max(canvas.clientHeight, 1);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobileScreen.matches ? 1 : 1.5));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
@@ -64,6 +66,12 @@ function mountEnergyField() {
   }
 
   function draw(now) {
+    frame = requestAnimationFrame(draw);
+    const interval = 1000 / (mobileScreen.matches ? 30 : 60);
+    const elapsed = now - lastFrameTime;
+    if (elapsed < interval - 1) return;
+    const blend = 1 - Math.pow(.96, Math.min(elapsed, 100) / (1000 / 60));
+    lastFrameTime = now - elapsed % interval;
     const time = now * .001;
     waves.forEach((positions, row) => {
       for (let i = 0; i < pointsPerWave; i++) {
@@ -74,18 +82,18 @@ function mountEnergyField() {
       }
       positions.needsUpdate = true;
     });
-    field.rotation.x += (pointer.y * .13 - field.rotation.x) * .04;
-    field.rotation.y += (pointer.x * .18 - field.rotation.y) * .04;
-    field.position.y += (scrollOffset - field.position.y) * .04;
+    field.rotation.x += (pointer.y * .13 - field.rotation.x) * blend;
+    field.rotation.y += (pointer.x * .18 - field.rotation.y) * blend;
+    field.position.y += (scrollOffset - field.position.y) * blend;
     dust.position.x = Math.sin(time * .35) * 1.1;
     dust.rotation.z = Math.sin(time * .16) * .1;
     renderer.render(scene, camera);
-    frame = requestAnimationFrame(draw);
   }
 
   function syncMotion() {
     cancelAnimationFrame(frame);
     canvas.hidden = reducedMotion.matches;
+    lastFrameTime = 0;
     if (!document.hidden && !reducedMotion.matches) frame = requestAnimationFrame(draw);
   }
 
