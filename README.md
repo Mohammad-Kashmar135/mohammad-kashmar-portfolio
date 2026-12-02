@@ -1,0 +1,70 @@
+<div align="center">
+  <img src="./profile-avatar.jpg" width="150" alt="Mohammad Bassam Kashmar" />
+
+  # Mohammad Bassam Kashmar — Portfolio
+
+  **Full-Stack Web & Mobile Developer · Data Analyst · Researcher · University Instructor**
+
+  [![Live Portfolio](https://img.shields.io/badge/Live_Portfolio-Open-28e6b7?style=for-the-badge)](https://mohammad-kashmar135.github.io/mohammad-kashmar-portfolio/)
+  [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/mohammad-kashmar-623baa220)
+  [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge&logo=github)](https://github.com/Mohammad-Kashmar135)
+</div>
+
+## About
+
+A bilingual, responsive portfolio presenting my work across full-stack web and mobile development, data analysis, academic research, conferences, and university teaching. The experience combines a glassmorphism interface with smooth motion, interactive project navigation, and an animated Three.js background.
+
+## Highlights
+
+- English and Arabic interfaces with full RTL support.
+- Responsive glassmorphism design for desktop, tablet, and mobile.
+- Light and dark themes.
+- Three.js animated energy field and interactive electric navigation rail.
+- Dedicated sections for software projects, data analytics, research, conferences, experience, and education.
+- Project inquiry form with client-side validation and anti-spam safeguards.
+- Downloadable [Full-Stack CV](./Mohammad_Kashmar_Full_Stack_CV.pdf).
+
+## Featured Projects
+
+- [Wathiq — Volunteering Platform](https://github.com/Mohammad-Kashmar135/Wathiq): Arabic RTL mobile experience built with React Native and Expo, including events, volunteering applications, and QR-verifiable profiles.
+- [SmartShelf](https://github.com/Mohammad-Kashmar135/SmartShelf): Pharmacy inventory and medicine-search platform using NestJS, React, REST APIs, and Swagger.
+- [Cinema Booking Platform](https://github.com/Mohammad-Kashmar135/cinema-booking-platform): End-to-end bilingual booking platform with React, NestJS, PostgreSQL, Prisma, seat reservations, and QR tickets.
+- [Football Pitch Booking System](https://github.com/Mohammad-Kashmar135/Football-Pitch-Booking-System): Team-led booking application with a React frontend, live availability, and server-calculated pricing.
+- [B4F Board](https://github.com/Mohammad-Kashmar135/b4f-board-final): Project-management application developed through assigned product tasks and feature work.
+
+## Technology
+
+The portfolio itself is intentionally lightweight and deploys as a static website:
+
+- HTML5 and modern CSS
+- Vanilla JavaScript and ES modules
+- Three.js
+- Responsive and accessible UI patterns
+- GitHub Pages
+
+The work showcased inside covers TypeScript, JavaScript, React, Next.js, React Native, Expo, Node.js, NestJS, Express, PostgreSQL, MongoDB, Prisma, Python, pandas, NumPy, scikit-learn, SPSS, and Excel.
+
+## Run Locally
+
+Clone the repository and serve it with any static web server:
+
+```bash
+git clone https://github.com/Mohammad-Kashmar135/mohammad-kashmar-portfolio.git
+cd mohammad-kashmar-portfolio
+python -m http.server 8080
+```
+
+Then open `http://localhost:8080`.
+
+## Contact
+
+- Email: [Mohammad.b.kashmar@gmail.com](mailto:Mohammad.b.kashmar@gmail.com)
+- LinkedIn: [mohammad-kashmar-623baa220](https://www.linkedin.com/in/mohammad-kashmar-623baa220)
+- WhatsApp: [Start a conversation](https://wa.me/qr/M5TWFIV33WAMN1)
+- GitHub: [@Mohammad-Kashmar135](https://github.com/Mohammad-Kashmar135)
+
+---
+
+<div align="center">
+  Designed and developed by <strong>Mohammad Bassam Kashmar</strong>.
+</div>
