@@ -4,7 +4,8 @@
   "scripts": {
     "build:css": "tailwindcss -c tailwind.config.cjs -i styles/tailwind.css -o portfolio-utilities.css --minify",
     "build:energy": "node build-energy.mjs",
-    "build": "npm run build:css && npm run build:energy"
+    "build:cache": "node build-cache.mjs",
+    "build": "npm run build:css && npm run build:energy && npm run build:cache"
   },
   "devDependencies": {
     "esbuild": "0.25.12",

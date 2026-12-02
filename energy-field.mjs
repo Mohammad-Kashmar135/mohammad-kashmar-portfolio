@@ -54,6 +54,7 @@ function mountEnergyField() {
   let width = 24;
   let frame = 0;
   let lastFrameTime = 0;
+  let animationTime = 0;
 
   function resize() {
     const w = canvas.clientWidth;
@@ -68,11 +69,12 @@ function mountEnergyField() {
   function draw(now) {
     frame = requestAnimationFrame(draw);
     const interval = 1000 / (mobileScreen.matches ? 30 : 60);
-    const elapsed = now - lastFrameTime;
+    const elapsed = lastFrameTime ? now - lastFrameTime : interval;
     if (elapsed < interval - 1) return;
     const blend = 1 - Math.pow(.96, Math.min(elapsed, 100) / (1000 / 60));
     lastFrameTime = now - elapsed % interval;
-    const time = now * .001;
+    animationTime += Math.min(elapsed, 100) * .001;
+    const time = animationTime;
     waves.forEach((positions, row) => {
       for (let i = 0; i < pointsPerWave; i++) {
         const x = (2 * i / (pointsPerWave - 1) - 1) * width;
@@ -94,7 +96,8 @@ function mountEnergyField() {
     cancelAnimationFrame(frame);
     canvas.hidden = reducedMotion.matches;
     lastFrameTime = 0;
-    if (!document.hidden && !reducedMotion.matches) frame = requestAnimationFrame(draw);
+    if (!document.hidden && !reducedMotion.matches &&
+        document.documentElement.dataset.motionPaused !== 'true') frame = requestAnimationFrame(draw);
   }
 
   addEventListener('pointermove', ({ clientX, clientY, pointerType }) => {
@@ -107,6 +110,7 @@ function mountEnergyField() {
     scrollOffset = scrollable > 0 ? Math.min(scrollY / scrollable, 1) * 3.5 : 0;
   }, { passive: true });
   document.addEventListener('visibilitychange', syncMotion);
+  document.addEventListener('portfolio:motionchange', syncMotion);
   reducedMotion.addEventListener('change', syncMotion);
   resize();
   syncMotion();

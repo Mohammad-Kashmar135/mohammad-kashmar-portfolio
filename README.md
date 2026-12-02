@@ -55,12 +55,14 @@ python -m http.server 8080
 
 Then open `http://localhost:8080`.
 
-The committed CSS, fonts, and Three.js bundle are ready to serve. After changing utility classes or the animated background, rebuild the assets:
+The committed CSS, fonts, Three.js bundle, and service worker are ready to serve. After changing any public page or asset, rebuild the assets and versioned cache:
 
 ```bash
 npm ci
 npm run build
 ```
+
+After the first successful cache installation, public portfolio files are served from a versioned offline cache. New versions download in the background and show an Update button when ready. Each asset is checked against its build hash before a cache version activates. Admin pages, API traffic, project submissions, and external URLs are excluded. Submitting project requests still requires an internet connection.
 
 ## Contact
 

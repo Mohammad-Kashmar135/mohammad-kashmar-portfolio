@@ -118,6 +118,27 @@
 .glass-rail[data-motion-paused="true"] *::after {
   animation-play-state: paused !important;
 }
+html[data-motion-paused="true"] .aurora-orb,
+html[data-motion-paused="true"] .glass-rail *,
+html[data-motion-paused="true"] .glass-rail *::before,
+html[data-motion-paused="true"] .glass-rail *::after {
+  animation-play-state: paused !important;
+}
+.cache-update {
+  position: fixed;
+  z-index: 80;
+  inset-inline: 1rem;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  max-width: 32rem;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 1rem;
+  font-size: .875rem;
+}
 .hero-portrait {
   width: clamp(7rem, 19vw, 11rem);
   aspect-ratio: 1;
