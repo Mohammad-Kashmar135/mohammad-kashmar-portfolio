@@ -10,22 +10,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            display: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'sans-serif'],
-            arabic: ['"Cairo"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-        },
-      },
-    };
-  </script>
 
   <style>
     /* ============================================================
@@ -430,6 +414,7 @@
     }
   </style>
 <link rel="stylesheet" href="./glass-rail.css">
+<link rel="stylesheet" href="./portfolio-utilities.css">
 </head>
 
 <body class="relative min-h-screen flex flex-col">
@@ -497,7 +482,7 @@
          ========================================================== -->
     <section class="hero-layout mb-6 sm:mb-8 stage-reveal">
       <div class="hero-portrait">
-        <div class="hero-portrait-inner"><img src="./profile-avatar.jpg" width="460" height="460" alt="Mohammad Bassam Kashmar" decoding="async"></div>
+        <div class="hero-portrait-inner"><img src="./profile-avatar.jpg" width="460" height="460" alt="Mohammad Bassam Kashmar" decoding="async" fetchpriority="high"></div>
       </div>
       <div class="hero-brief">
       <!-- Location Pill -->
@@ -1627,7 +1612,7 @@
       setActiveDomain(activeDomain);
     });
   </script>
-  <script type="module" src="./energy-field.mjs"></script>
+  <script src="./load-energy.js" defer></script>
   <script src="./portfolio-requests.js"></script>
 </body>
 </html>

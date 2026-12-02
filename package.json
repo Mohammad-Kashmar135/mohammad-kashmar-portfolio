@@ -1,0 +1,10 @@
+{
+  "name": "mohammad-kashmar-portfolio",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.cjs -i styles/tailwind.css -o portfolio-utilities.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}
