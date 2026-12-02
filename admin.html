@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>إدارة البورتفوليو</title>
+<style>
+body{font:1rem/1.7 system-ui,sans-serif;background:#eef3fa;color:#19253e;margin:0}
+main{max-width:65rem;margin:auto;padding:2rem 1rem}
+section,form,article{background:white;border:1px solid #d5dfef;border-radius:1rem;padding:1rem;margin:1rem 0}
+button,input,select{font:inherit;padding:.45rem;margin:.25rem}
+button{cursor:pointer;background:#243b70;color:white;border:0;border-radius:.5rem}
+li,p{overflow-wrap:anywhere;white-space:pre-wrap}
+</style>
+<main>
+<a href="./">البورتفوليو</a>
+<h1>لوحة الإدارة</h1>
+<form id="login">
+  <label>البريد <input type="email" name="email" autocomplete="username" required></label>
+  <label>كلمة المرور <input type="password" name="password" autocomplete="current-password" required></label>
+  <button>دخول</button>
+</form>
+<p id="status" role="status"></p>
+<div id="dashboard" hidden>
+  <button id="logout">خروج</button>
+  <section><h2>الزيارات</h2><p id="summary"></p><ul id="stats"></ul></section>
+  <section><h2>طلبات المشاريع</h2><div id="requests"></div><button id="more" hidden>الطلبات الأقدم</button></section>
+</div>
+</main>
+<script type="module" src="./portfolio-admin.js"></script>
+</html>

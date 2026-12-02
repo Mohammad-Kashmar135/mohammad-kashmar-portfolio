@@ -22,7 +22,6 @@ A bilingual, responsive portfolio presenting my work across full-stack web and m
 - Three.js animated energy field and interactive electric navigation rail.
 - Dedicated sections for software projects, data analytics, research, conferences, experience, and education.
 - Project inquiry form with client-side validation and anti-spam safeguards.
-- Downloadable [Full-Stack CV](./Mohammad_Kashmar_Full_Stack_CV.pdf).
 
 ## Featured Projects
 
@@ -60,7 +59,6 @@ Then open `http://localhost:8080`.
 
 - Email: [Mohammad.b.kashmar@gmail.com](mailto:Mohammad.b.kashmar@gmail.com)
 - LinkedIn: [mohammad-kashmar-623baa220](https://www.linkedin.com/in/mohammad-kashmar-623baa220)
-- WhatsApp: [Start a conversation](https://wa.me/qr/M5TWFIV33WAMN1)
 - GitHub: [@Mohammad-Kashmar135](https://github.com/Mohammad-Kashmar135)
 
 ---

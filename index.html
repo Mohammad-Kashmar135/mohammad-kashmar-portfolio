@@ -430,7 +430,6 @@
     }
   </style>
 <link rel="stylesheet" href="./glass-rail.css">
-<script src="./request-guard.js"></script>
 </head>
 
 <body class="relative min-h-screen flex flex-col">
@@ -546,9 +545,7 @@
           <span dir="ltr">0009-0005-0914-3678</span>
         </button>
 
-        <a class="profile-link" href="https://wa.me/qr/M5TWFIV33WAMN1" target="_blank" rel="noopener">WhatsApp</a>
         <a class="profile-link" href="https://www.linkedin.com/in/mohammad-kashmar-623baa220" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="profile-link" href="./Mohammad_Kashmar_Full_Stack_CV.pdf" target="_blank" rel="noopener" data-i18n="view_cv">View CV</a>
         <a class="profile-link project-request-cta" href="#project-request" data-i18n="request_title">Request a project</a>
       </div>
       <div class="flex justify-center text-center">
@@ -605,8 +602,10 @@
 
     <section id="project-request" class="glass-card rounded-3xl p-5 sm:p-8 mt-10" aria-labelledby="request-heading">
       <h2 id="request-heading" class="font-display font-bold text-2xl text-main" data-i18n="request_title">Request a project</h2>
-      <p class="text-sub mt-2 mb-5" data-i18n="request_intro">Tell me what you need. This form prepares a message in your email app so you can review it and send it.</p>
-      <form id="request-form" class="request-form" action="mailto:Mohammad.b.kashmar@gmail.com" method="post" enctype="text/plain">
+      <p class="text-sub mt-2 mb-5" data-i18n="request_intro">Tell me about your project. I’ll use your contact details to respond.</p>
+      <form id="request-form" class="request-form" method="post">
+        <input type="text" name="website" hidden tabindex="-1" autocomplete="off">
+        <label>Budget / الميزانية <input name="budget" maxlength="100"></label>
         <label><span data-i18n="request_name">Your name</span><input name="name" autocomplete="name" maxlength="100" required></label>
         <label><span data-i18n="request_email">Your email</span><input name="email" type="email" autocomplete="email" dir="ltr" maxlength="150" required></label>
         <label><span data-i18n="request_type">Project type</span>
@@ -621,8 +620,7 @@
         <label><span data-i18n="request_schedule">Timeline (optional)</span><input name="timeline" maxlength="100"></label>
         <label class="request-wide"><span data-i18n="request_details">Project details</span><textarea name="details" rows="5" maxlength="1200" required></textarea></label>
         <div class="request-wide flex flex-wrap items-center gap-3">
-          <button type="submit" class="profile-link project-request-cta" data-i18n="request_submit">Open email draft</button>
-          <a class="profile-link" href="https://wa.me/qr/M5TWFIV33WAMN1" target="_blank" rel="noopener">WhatsApp</a>
+          <button type="submit" class="profile-link project-request-cta" data-i18n="request_submit">Send request</button>
         </div>
         <p id="request-feedback" class="request-wide text-sm text-sub" role="status" aria-live="polite"></p>
       </form>
@@ -651,7 +649,6 @@
            style="background: var(--accent-violet-soft); color: var(--accent-violet);">
           GitHub
         </a>
-        <a class="profile-link" href="https://wa.me/qr/M5TWFIV33WAMN1" target="_blank" rel="noopener">WhatsApp</a>
         <a class="profile-link" href="https://www.linkedin.com/in/mohammad-kashmar-623baa220" target="_blank" rel="noopener">LinkedIn</a>
         <button onclick="copyToClipboard('0009-0005-0914-3678', currentLang === 'en' ? 'ORCID copied!' : 'تم نسخ معرّف ORCID!')"
                 class="px-3.5 py-2 rounded-xl text-xs font-mono font-semibold transition hover:scale-[1.02]"
@@ -708,7 +705,7 @@
         pill_university: 'Homs University (2019–2024)',
         view_cv: 'View CV',
         request_title: 'Request a project',
-        request_intro: 'Tell me what you need. This form prepares a message in your email app so you can review it and send it.',
+        request_intro: 'Tell me about your project. I’ll use your contact details to respond.',
         request_name: 'Your name',
         request_email: 'Your email',
         request_type: 'Project type',
@@ -719,11 +716,7 @@
         request_other: 'Other',
         request_schedule: 'Timeline (optional)',
         request_details: 'Project details',
-        request_submit: 'Open email draft',
-        request_cooldown: 'Please wait 45 seconds between email drafts. You can continue on WhatsApp.',
-        request_duplicate: 'You already opened a draft for this request. Check your drafts or use WhatsApp if the email app did not open.',
-        request_invalid: 'Enter your name and project details before continuing.',
-        request_prepared: 'Your draft is ready to open in your email app. Review it there and send it when ready.',
+        request_submit: 'Send request',
         view_source: 'View source',
         nav_fullstack: 'Full-Stack',
         nav_data: 'Data Analysis',
@@ -773,7 +766,7 @@
         pill_university: 'جامعة حمص (2019–2024)',
         view_cv: 'عرض السيرة الذاتية',
         request_title: 'اطلب مشروعاً',
-        request_intro: 'خبرني عن مشروعك. النموذج بيجهّز رسالة بتطبيق البريد حتى تراجعها وترسلها.',
+        request_intro: 'خبرني عن مشروعك. رح استخدم بيانات التواصل للردّ على طلبك.',
         request_name: 'اسمك',
         request_email: 'بريدك الإلكتروني',
         request_type: 'نوع المشروع',
@@ -784,11 +777,7 @@
         request_other: 'أخرى',
         request_schedule: 'المدة المطلوبة (اختياري)',
         request_details: 'تفاصيل المشروع',
-        request_submit: 'فتح مسودة البريد',
-        request_cooldown: 'اترك ٤٥ ثانية بين المسودات. فيك تتابع عبر واتساب.',
-        request_duplicate: 'سبق وفتحت مسودة لهالطلب. راجع المسودات أو تواصل عبر واتساب إذا ما فتح تطبيق البريد.',
-        request_invalid: 'اكتب اسمك وتفاصيل المشروع قبل المتابعة.',
-        request_prepared: 'المسودة جاهزة لتفتح بتطبيق البريد. راجعها هناك واضغط إرسال لما تكون جاهز.',
+        request_submit: 'إرسال الطلب',
         view_source: 'عرض المصدر',
         nav_fullstack: 'مطور ويب وموبايل',
         nav_data: 'تحليل البيانات',
@@ -1092,48 +1081,6 @@
     let activeDomain = 'fullstack';
     let activeWorkflowIdx = 0;
 
-    document.getElementById('request-form').addEventListener('submit', async event => {
-      event.preventDefault();
-      const form = event.currentTarget;
-      const button = form.querySelector('[type="submit"]');
-      if (button.disabled) return;
-      const fields = new FormData(form);
-      const name = fields.get('name').trim();
-      const email = fields.get('email').trim();
-      const details = fields.get('details').trim();
-      const timeline = fields.get('timeline').trim();
-      const type = form.elements.type.selectedOptions[0].textContent;
-      const feedback = document.getElementById('request-feedback');
-      function showFeedback(key) {
-        feedback.dataset.i18n = key;
-        feedback.textContent = t(key);
-      }
-      if (!name || !details) {
-        showFeedback('request_invalid');
-        return;
-      }
-      const subject = `${t('request_title')} — ${type}`;
-      const body = [
-        `${t('request_name')}: ${name}`,
-        `${t('request_email')}: ${email}`,
-        `${t('request_type')}: ${type}`,
-        ...(timeline ? [`${t('request_schedule')}: ${timeline}`] : []),
-        '',
-        details
-      ].join('\r\n');
-      button.disabled = true;
-      try {
-        const blocked = await window.checkProjectDraft([email, fields.get('type'), details]);
-        if (blocked) {
-          showFeedback(blocked);
-          return;
-        }
-        showFeedback('request_prepared');
-        window.location.href = `${form.action}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      } finally {
-        button.disabled = false;
-      }
-    });
 
 
     function t(key) {
@@ -1681,5 +1628,6 @@
     });
   </script>
   <script type="module" src="./energy-field.mjs"></script>
+  <script src="./portfolio-requests.js"></script>
 </body>
 </html>
