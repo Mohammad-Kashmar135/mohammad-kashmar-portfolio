@@ -62,6 +62,10 @@ npm ci
 npm run build
 ```
 
+The build also generates search metadata, an initial project view that works without JavaScript, and [the publications page](https://mohammad-kashmar135.github.io/mohammad-kashmar-portfolio/publications.html) from the content in `index.html`. Update the `ARTICLES` and `CONFERENCES` arrays there, then rebuild rather than editing the generated page. The canonical URLs and Person/ProfilePage structured data are maintained in `build-seo.mjs`.
+
+The public [sitemap](https://mohammad-kashmar135.github.io/mohammad-kashmar-portfolio/sitemap.xml) can be submitted through Google Search Console after verifying ownership of the site. Publishing a sitemap or structured data does not guarantee indexing or search positions. GitHub Pages serves this project under a subpath; a `robots.txt` here would not control the domain's root crawler policy.
+
 After the first successful cache installation, public portfolio files are served from a versioned offline cache. New versions download in the background and show an Update button when ready. Each asset is checked against its build hash before a cache version activates. Admin pages, API traffic, project submissions, and external URLs are excluded. Submitting project requests still requires an internet connection.
 
 ## Contact
