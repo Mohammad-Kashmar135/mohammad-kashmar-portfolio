@@ -6,9 +6,26 @@
 
   function offerUpdate(registration) {
     if (!registration.waiting || notice) return;
+    // This read-only page has no request draft to interrupt. Other open pages
+    // keep their DOM and form values; controllerchange reloads only this client.
+    if (location.pathname === new URL('publications.html', base).pathname &&
+        !document.getElementById('request-form')) {
+      if (reloadForUpdate) return;
+      reloadForUpdate = true;
+      registration.waiting.postMessage({ type: 'ACTIVATE_UPDATE' });
+      return;
+    }
     const arabic = () => document.documentElement.lang === 'ar';
     notice = document.createElement('aside');
     notice.className = 'glass-card cache-update';
+    // The update action must stay usable even on an older page without rail CSS.
+    Object.assign(notice.style, {
+      position:'fixed', zIndex:'80', insetInline:'1rem', bottom:'max(1rem, env(safe-area-inset-bottom))',
+      maxWidth:'32rem', marginInline:'auto', display:'flex', alignItems:'center',
+      justifyContent:'space-between', gap:'1rem', padding:'1rem', borderRadius:'1rem',
+      background:'var(--glass-bg-strong, #fff)', color:'var(--text-primary, #0f172a)',
+      border:'1px solid var(--glass-outline, #ddd)',
+    });
     notice.setAttribute('role', 'status');
     const label = document.createElement('span');
     const button = document.createElement('button');

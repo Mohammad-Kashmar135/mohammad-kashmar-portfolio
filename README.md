@@ -72,6 +72,8 @@ The owner's Google Search Console HTML verification tag is generated on both pub
 
 After the first successful cache installation, public portfolio files are served from a versioned offline cache. New versions download in the background and show an Update button when ready. Each asset is checked against its build hash before a cache version activates. Admin pages, API traffic, project submissions, and external URLs are excluded. Submitting project requests still requires an internet connection.
 
+The publications page automatically applies a ready cache update because it contains no request form. Other tabs keep their form values. `update.html` is an uncached recovery link for visitors stuck on an older cache client: it installs the verified current worker and opens the updated publications page. The main portfolio still asks before replacing an unsent request.
+
 ## Contact
 
 - Email: [Mohammad.b.kashmar@gmail.com](mailto:Mohammad.b.kashmar@gmail.com)

@@ -38,6 +38,19 @@
   const moon = '<svg class="w-4 h-4 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>';
   const icon = document.getElementById('theme-icon');
   const sun = icon.innerHTML;
+  const rail = document.querySelector('.publication-rail');
+  const sectionLinks = [...rail.querySelectorAll('a[href^="#"]')];
+  function selectSection() {
+    const index = location.hash === '#conferences' ? 1 : 0;
+    rail.style.setProperty('--rail-position',index ? '75%' : '25%');
+    sectionLinks.forEach((link,i) => {
+      link.classList.toggle('active',i === index);
+      if (i === index) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  addEventListener('hashchange',selectSection);
+  selectSection();
   function translate() {
     document.querySelectorAll('[data-i18n]').forEach(element => {
       const text = words[language][element.dataset.i18n];

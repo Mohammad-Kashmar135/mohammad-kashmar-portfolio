@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <title>فتح النسخة الجديدة | Mohammad Kashmar</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:1.5rem;font-family:system-ui,sans-serif;background:radial-gradient(ellipse at 20% 20%,#c9b8ff70,transparent 55%),radial-gradient(ellipse at 85% 70%,#76eedc50,transparent 55%),#f6f8ff;color:#0f172a}
+    main{max-width:28rem;padding:2rem;text-align:center;background:#ffffffb8;border:1px solid #fff;border-radius:1.5rem;box-shadow:0 15px 50px #7c3aed15}h1{font-size:1.3rem;line-height:1.8}p{line-height:1.9;color:#475569}button{padding:.7rem 1.3rem;border:1px solid #7c3aed30;border-radius:1rem;background:#fff;color:#6d28d9;font:inherit;cursor:pointer}
+    @media(prefers-color-scheme:dark){body{background:radial-gradient(ellipse at 20% 20%,#7c3aed22,transparent 55%),#060812;color:#f8fafc}main{background:#0e1324ed;border-color:#ffffff20}p{color:#94a3b8}button{background:#ffffff10;color:#c4b5fd}}
+  </style>
+</head>
+<body><main><h1>جارٍ فتح أحدث نسخة…</h1><p id="status" role="status">لحظات ونفتح صفحة المقالات والمؤتمرات بتصميمها المحدّث.</p><button id="retry" hidden>إعادة المحاولة</button><noscript><p>فعّل JavaScript لتحديث النسخة المحفوظة وفتح الصفحة.</p></noscript></main>
+<script>
+(() => {
+  const base = new URL('./',location.href);
+  const target = new URL('publications.html',base).href;
+  const status = document.getElementById('status');
+  const retry = document.getElementById('retry');
+  let navigating = false;
+  function openLatest() {
+    if (navigating) return;
+    navigating = true;
+    location.replace(target);
+  }
+  async function update() {
+    if (!('serviceWorker' in navigator)) return openLatest();
+    retry.hidden = true;
+    let timer;
+    try {
+      await Promise.race([
+        (async () => {
+          const registration = await navigator.serviceWorker.register(new URL('sw.js',base),{scope:base.href,updateViaCache:'none'});
+          await registration.update();
+          const installing = registration.installing;
+          if (installing) await new Promise((resolve,reject) => {
+            const check = () => {
+              if (installing.state === 'installed' || installing.state === 'activated') resolve();
+              else if (installing.state === 'redundant') reject(new Error('Update unavailable'));
+            };
+            installing.addEventListener('statechange',check);
+            check();
+          });
+          if (registration.waiting) {
+            await new Promise(resolve => {
+              navigator.serviceWorker.addEventListener('controllerchange',resolve,{once:true});
+              registration.waiting.postMessage({type:'ACTIVATE_UPDATE'});
+            });
+          }
+        })(),
+        new Promise((_,reject) => {timer=setTimeout(()=>reject(new Error('Update timeout')),25000);}),
+      ]);
+      openLatest();
+    } catch {
+      status.textContent = 'لم يكتمل تحميل النسخة الجديدة. تأكد من اتصالك بالإنترنت ثم أعد المحاولة.';
+      retry.hidden = false;
+    } finally {clearTimeout(timer);}
+  }
+  retry.addEventListener('click',update);
+  update();
+})();
+</script></body></html>
