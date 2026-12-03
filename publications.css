@@ -1,0 +1,63 @@
+/* The glass palette, navigation, portrait and WebGL layer are shared with index.html. */
+html { scroll-behavior: smooth; scroll-padding-block-start: 6rem; }
+.site-brand { text-decoration: none; }
+.publication-skip { position: fixed; top: -5rem; inset-inline-start: 1rem; z-index: 60; padding: .8rem 1rem; border-radius: .8rem; background: var(--glass-bg-strong); color: var(--text-primary); }
+.publication-skip:focus { top: 1rem; }
+.publication-hero { margin-block-end: 2rem; }
+.publication-eyebrow { display: flex; align-items: center; gap: .5rem; margin: 0 0 .7rem; color: var(--text-secondary); font-size: .75rem; font-weight: 700; letter-spacing: .06em; line-height: 1.8; }
+.publication-dot { width: .45rem; height: .45rem; flex-shrink: 0; border-radius: 50%; background: var(--accent-mint); box-shadow: 0 0 10px var(--accent-mint-soft); }
+.publication-hero h1 { margin: 0; font-size: clamp(1.8rem, 3.8vw, 2.85rem); font-weight: 800; line-height: 1.35; padding-block-end: .12em; }
+.publication-name { margin: .7rem 0 .5rem; font-size: 1.05rem; font-weight: 750; line-height: 1.8; }
+.publication-intro { margin: 0; max-width: 35rem; color: var(--text-secondary); font-size: .9rem; line-height: 1.9; }
+.publication-actions, .publication-links { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.publication-actions { margin-block-start: 1rem; }
+.publication-actions .profile-link, .publication-links .profile-link { gap: .5rem; text-decoration: none; }
+.publication-external-icon { width: .8rem; height: .8rem; flex-shrink: 0; }
+.publication-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .8rem; }
+.publication-stat { display: flex; flex-direction: column; justify-content: center; gap: .2rem; padding: 1.1rem; border-radius: 1.25rem; text-align: center; font-size: .75rem; font-weight: 600; color: var(--text-secondary); line-height: 1.8; }
+.publication-stat-number { font-family: 'Space Grotesk', sans-serif; font-size: 1.8rem; font-weight: 750; line-height: 1.3; }
+.publication-stat-years { color: var(--text-primary); font-family: 'Space Grotesk', sans-serif; font-size: clamp(1rem, 2.4vw, 1.45rem); font-weight: 750; line-height: 1.65; }
+.publication-navigation { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin-block: 2rem 2.6rem; }
+.publication-nav-link { display: flex; align-items: center; gap: .85rem; padding: 1.05rem; border-radius: 1.25rem; text-decoration: none; color: var(--text-primary); }
+.publication-nav-link > span:nth-child(2) { flex: 1; min-width: 0; }
+.publication-nav-link strong { display: block; font-size: .9rem; line-height: 1.65; }
+.publication-nav-link small { display: block; color: var(--text-secondary); font-size: .7rem; line-height: 1.8; }
+.publication-nav-icon { display: grid; place-items: center; flex-shrink: 0; width: 2.7rem; height: 2.7rem; border-radius: .9rem; background: var(--accent-violet-soft); color: var(--accent-violet); font-family: 'Space Grotesk', sans-serif; font-size: .85rem; font-weight: 700; }
+.publication-nav-icon.mint { background: var(--accent-mint-soft); color: var(--text-primary); }
+.publication-section { margin-block: 2.5rem; }
+.publication-section-heading { display: flex; gap: .8rem; align-items: center; margin-block-end: 1.15rem; }
+.publication-section-heading > div { flex: 1; min-width: 0; }
+.publication-section-heading .publication-eyebrow { margin-bottom: .15rem; font-size: .65rem; }
+.publication-section-heading h2 { margin: 0; font-size: clamp(1.2rem, 2.8vw, 1.55rem); line-height: 1.6; font-weight: 750; }
+.publication-section-line { width: .25rem; height: 2.7rem; flex-shrink: 0; border-radius: 1rem; background: linear-gradient(var(--accent-violet),var(--accent-sky)); }
+.publication-section-line.mint { background: linear-gradient(var(--accent-mint),var(--accent-sky)); }
+.publication-section-count { border: 1px solid var(--glass-outline); border-radius: .75rem; padding: .3rem .7rem; color: var(--text-secondary); font-family: 'Space Grotesk',sans-serif; }
+.publication-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+.publication-card { display: flex; flex-direction: column; min-width: 0; padding: 1.4rem; border-radius: 1.5rem; }
+.publication-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.publication-card-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.publication-number { font-family: 'Space Grotesk',sans-serif; color: var(--accent-violet); font-size: .8rem; font-weight: 700; }
+.publication-year { border-radius: 999px; padding: .2rem .65rem; background: var(--accent-violet-soft); color: var(--accent-violet); font-size: .7rem; font-weight: 750; line-height: 1.8; }
+.publication-card h3 { margin: 0 0 .7rem; color: var(--text-primary); text-align: start; font-family: 'Space Grotesk','Plus Jakarta Sans',sans-serif; font-size: 1.1rem; font-weight: 700; line-height: 1.65; overflow-wrap: anywhere; }
+.publication-venue { margin: 0; color: var(--text-secondary); text-align: start; font-size: .8rem; line-height: 1.8; }
+.publication-role { margin: .6rem 0 1.1rem; color: var(--text-secondary); font-size: .7rem; line-height: 1.8; }
+.publication-links { margin-block-start: auto; }
+.publication-links .profile-link { font-size: .75rem; }
+.publication-note { display: flex; gap: .8rem; align-items: flex-start; padding: 1rem 1.15rem; border-radius: 1.1rem; }
+.publication-note-icon { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; flex-shrink: 0; border: 1px solid var(--glass-outline); border-radius: 50%; font-family: serif; }
+.publication-note p { margin: 0; color: var(--text-secondary); font-size: .75rem; line-height: 1.9; }
+.publication-footer { display: flex; justify-content: space-between; gap: 1rem; align-items: center; margin-block-start: 2rem; color: var(--text-secondary); font-size: .75rem; line-height: 1.8; }
+:is(.publication-nav-link,.publication-links a,.publication-actions a):focus-visible { outline: 2px solid var(--accent-violet); outline-offset: 4px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .publication-nav-link:hover { transform: translateY(-2px); } }
+@media (max-width: 639px) {
+  .publication-hero .publication-eyebrow, .publication-actions { justify-content: center; }
+  .publication-navigation, .publication-grid { grid-template-columns: minmax(0,1fr); }
+  .publication-stats { gap: .5rem; }
+  .publication-stat { padding: .85rem .4rem; font-size: .65rem; }
+  .publication-stat-years { font-size: 1rem; }
+  .publication-card { padding: 1.2rem; }
+  .publication-footer { flex-direction: column; text-align: center; }
+  /* Keep the same glass appearance with a lower compositing cost on small screens. */
+  .publication-card { backdrop-filter: blur(12px) saturate(130%); -webkit-backdrop-filter: blur(12px) saturate(130%); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

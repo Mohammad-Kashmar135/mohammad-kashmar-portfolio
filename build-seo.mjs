@@ -2,6 +2,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { runInNewContext } from 'node:vm';
 
 const base = 'https://mohammad-kashmar135.github.io/mohammad-kashmar-portfolio/';
+const googleVerification = 'a4zNz0g5AciCLm1_CR7cFnxZ_HLac3fSTJZVtavD25Y';
 let html = await readFile('index.html', 'utf8');
 const data = html.slice(html.indexOf('const I18N ='), html.indexOf('let currentTheme ='));
 const fullStack = html.slice(html.indexOf('function buildFullStackStage()'), html.indexOf('/* --- DOMAIN 2:'));
@@ -32,6 +33,7 @@ const jsonLd = graph => '<script type="application/ld+json">' +
 const description = 'Mohammad Bassam Kashmar (محمد بسام قشمر) — full-stack web and mobile developer, data analyst and researcher. Explore projects, publications and conferences.';
 function metadata(title, description, url, graph) {
   return `<!-- SEO:START -->
+<meta name="google-site-verification" content="${googleVerification}">
 <meta name="description" content="${escape(description)}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="${url}">
@@ -84,42 +86,36 @@ const publicationMetadata = metadata(publicationTitle, publicationDescription, p
       '@type':'ListItem',position:i+1,item:{'@id':work['@id']},
     }))}},
 ]);
+const externalIcon = '<svg class="publication-external-icon" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 3H3v10h10v-2M8 3h5v5M7 9l6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function cards(items, offset = 0) {
-  return items.map((item, i) => `<li id="work-${offset+i+1}" class="glass-card">
-<h3>${escape(item.title)}</h3>
-<p>${escape(item.journal || item.venue)}</p>
-<p>${escape(item.year)} · Co-author / contributor</p>
-<a href="${escape(item.url)}" rel="noopener" target="_blank">View publisher or conference source</a>
-${item.abstract ? '<p><a href="'+escape(item.abstract)+'" rel="noopener" target="_blank">Published abstract</a></p>' : ''}
+  return items.map((item, i) => `<li id="work-${offset+i+1}" class="glass-card glass-interactive publication-card">
+<div class="publication-card-top"><span class="publication-number" aria-hidden="true">${String(offset+i+1).padStart(2,'0')}</span>
+<span class="publication-year" dir="ltr">${escape(item.year)}</span></div>
+<h3 lang="en" dir="ltr">${escape(item.title)}</h3>
+<p class="publication-venue" lang="en" dir="ltr">${escape(item.journal || item.venue)}</p>
+<p class="publication-role" data-i18n="contributor">Co-author / contributor</p>
+<div class="publication-links"><a class="profile-link" href="${escape(item.url)}" rel="noopener" target="_blank"><span data-i18n="source">View original source</span>${externalIcon}</a>
+${item.abstract ? '<a class="profile-link" href="'+escape(item.abstract)+'" rel="noopener" target="_blank"><span data-i18n="abstract">Published abstract</span>'+externalIcon+'</a>' : ''}</div>
 </li>`).join('\n');
 }
 const theme = html.match(/<style>([\s\S]*?)<\/style>/)[1];
-await writeFile('publications.html', `<!doctype html>
-<html lang="en" dir="ltr" data-theme="light">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${publicationTitle}</title>
-${publicationMetadata}
-<link rel="stylesheet" href="./portfolio-fonts.css">
-<style>${theme}
-main{position:relative;max-width:62rem;margin:auto;padding:2rem 1rem}
-h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.3}
-h2{margin-top:2rem}h3{margin-top:0;font-size:1.1rem;line-height:1.5}
-li{padding:1.3rem;margin-block:1rem;border-radius:1rem}
-ol{padding-left:1.5rem}a{color:var(--accent-violet);text-underline-offset:.2em}
-p{line-height:1.7}footer{margin-top:2rem}
-</style></head>
-<body><main>
-<nav aria-label="Main"><a href="./">Mohammad Bassam Kashmar — Portfolio</a></nav>
-<header><h1>Research publications and conferences</h1>
-<p><strong>Mohammad Bassam Kashmar</strong> is a full-stack developer, data analyst and academic researcher based in Hama, Syria.</p>
-<p lang="ar" dir="rtl">محمد بسام قشمر — مطور ويب وموبايل ومحلل بيانات وباحث. تتضمن هذه الصفحة المقالات والملخصات البحثية التي شارك بتأليفها.</p>
-<p>These are collaborative research contributions. Original author lists and publication details are available from the linked publishers.</p>
-<p><a href="https://orcid.org/0009-0005-0914-3678" rel="me noopener" target="_blank">ORCID 0009-0005-0914-3678</a></p></header>
-<section aria-labelledby="journals"><h2 id="journals">Journal articles</h2><ol>${cards(content.articles)}</ol></section>
-<section aria-labelledby="conferences"><h2 id="conferences">Conference contributions and published abstracts</h2>
-<ol>${cards(content.conferences, content.articles.length)}</ol></section>
-<footer><a href="./">Explore software projects and experience</a></footer>
-</main><script src="./cache-client.js" defer></script></body></html>\n`);
+// Reuse the portfolio's real navigation and theme so future visual edits stay in sync.
+const navigation = html.match(/<header class="sticky[\s\S]*?<\/header>/)[0]
+  .replace('<button type="button" onclick="window.scrollTo({top:0, behavior:\'smooth\'})"', '<a href="./"')
+  .replace('</button>', '</a>');
+const template = await readFile('templates/publications.html', 'utf8');
+const years = works.map(work => Number(work.year));
+const values = {
+  TITLE:escape(publicationTitle), METADATA:publicationMetadata, THEME:theme, NAVIGATION:navigation,
+  ARTICLES:cards(content.articles), CONFERENCES:cards(content.conferences,content.articles.length),
+  ARTICLE_COUNT:content.articles.length, CONFERENCE_COUNT:content.conferences.length,
+  YEARS:Math.min(...years)+'–'+Math.max(...years),
+  EXTERNAL_ICON:externalIcon,
+};
+await writeFile('publications.html', template.replace(/@@([A-Z_]+)@@/g, (_, key) => {
+  if (!(key in values)) throw new Error('Unknown publication template token: '+key);
+  return values[key];
+}));
 await writeFile('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${base}</loc></url>

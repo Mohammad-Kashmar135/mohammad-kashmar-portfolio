@@ -1,5 +1,5 @@
 module.exports = {
-  content: ['./index.html'],
+  content: ['./index.html', './templates/publications.html'],
   theme: {
     extend: {
       fontFamily: {

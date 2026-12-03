@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>@@TITLE@@</title>
+  @@METADATA@@
+  <link rel="preload" href="./assets/fonts/plusjakartasans-d8c30647ab.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/spacegrotesk-98a0d4ac28.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./portfolio-fonts.css">
+  <style>@@THEME@@</style>
+  <link rel="stylesheet" href="./glass-rail.css">
+  <link rel="stylesheet" href="./portfolio-utilities.css">
+  <link rel="stylesheet" href="./publications.css">
+</head>
+<body class="relative min-h-screen flex flex-col">
+  <a class="publication-skip" href="#publications-main" data-i18n="skip">Skip to publications</a>
+  <canvas id="energy-field" aria-hidden="true"></canvas>
+  <div class="aurora-layer" aria-hidden="true">
+    <div class="aurora-orb orb-violet"></div>
+    <div class="aurora-orb orb-mint"></div>
+    <div class="aurora-orb orb-sky"></div>
+  </div>
+  @@NAVIGATION@@
+  <main id="publications-main" class="relative z-10 flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 pt-7 sm:pt-10 pb-16">
+    <section class="hero-layout publication-hero stage-reveal" aria-labelledby="research-title">
+      <div class="hero-portrait">
+        <div class="hero-portrait-inner"><img src="./profile-avatar.jpg" alt="Mohammad Bassam Kashmar" width="460" height="460" decoding="async" fetchpriority="high"></div>
+      </div>
+      <div class="hero-brief">
+        <p class="publication-eyebrow"><span class="publication-dot" aria-hidden="true"></span><span data-i18n="eyebrow">Research · Data analysis</span></p>
+        <h1 id="research-title" class="font-display gradient-heading" data-i18n="heading">Publications &amp; conferences</h1>
+        <p class="publication-name" data-i18n="full_name">Mohammad Bassam Kashmar</p>
+        <p class="publication-intro" data-i18n="intro">Full-stack developer, data analyst and academic researcher based in Hama, Syria. Explore my collaborative journal articles and conference contributions.</p>
+        <div class="publication-actions">
+          <a class="profile-link" href="https://orcid.org/0009-0005-0914-3678" rel="me noopener" target="_blank"><span class="text-mint">ORCID</span><span dir="ltr">0009-0005-0914-3678</span>@@EXTERNAL_ICON@@</a>
+          <a class="profile-link" href="./"><span data-i18n="portfolio">Back to portfolio</span>@@EXTERNAL_ICON@@</a>
+        </div>
+      </div>
+      <div class="hero-meta publication-stats" aria-label="Research overview">
+        <div class="glass-card publication-stat"><span class="publication-stat-number text-violet">@@ARTICLE_COUNT@@</span><span data-i18n="articles">Journal articles</span></div>
+        <div class="glass-card publication-stat"><span class="publication-stat-number text-mint">@@CONFERENCE_COUNT@@</span><span data-i18n="conference_short">Conference contributions</span></div>
+        <div class="glass-card publication-stat"><span class="publication-stat-years" dir="ltr">@@YEARS@@</span><span data-i18n="years">Publication years</span></div>
+      </div>
+    </section>
+
+    <nav class="publication-navigation" aria-label="Publication sections">
+      <a class="glass-card glass-interactive publication-nav-link" href="#journals"><span class="publication-nav-icon" aria-hidden="true">01</span><span><strong data-i18n="articles">Journal articles</strong><small data-i18n="articles_hint">Published research &amp; original sources</small></span><span class="text-violet" aria-hidden="true">↓</span></a>
+      <a class="glass-card glass-interactive publication-nav-link" href="#conferences"><span class="publication-nav-icon mint" aria-hidden="true">02</span><span><strong data-i18n="conference_short">Conference contributions</strong><small data-i18n="conferences_hint">Presentations, programs &amp; abstracts</small></span><span class="text-mint" aria-hidden="true">↓</span></a>
+    </nav>
+
+    <section class="publication-section" aria-labelledby="journals">
+      <div class="publication-section-heading"><span class="publication-section-line" aria-hidden="true"></span><div><p class="publication-eyebrow" data-i18n="section_one">01 / Research</p><h2 id="journals" data-i18n="articles">Journal articles</h2></div><span class="publication-section-count" aria-hidden="true">@@ARTICLE_COUNT@@</span></div>
+      <ol class="publication-grid">@@ARTICLES@@</ol>
+    </section>
+    <section class="publication-section" aria-labelledby="conferences">
+      <div class="publication-section-heading"><span class="publication-section-line mint" aria-hidden="true"></span><div><p class="publication-eyebrow" data-i18n="section_two">02 / Conferences</p><h2 id="conferences" data-i18n="conferences">Conference contributions &amp; published abstracts</h2></div><span class="publication-section-count" aria-hidden="true">@@CONFERENCE_COUNT@@</span></div>
+      <ol class="publication-grid">@@CONFERENCES@@</ol>
+    </section>
+    <aside class="glass-card publication-note"><span class="publication-note-icon text-violet" aria-hidden="true">i</span><p data-i18n="note">These are collaborative research contributions. Original author lists and publication details are available from the linked publishers. Research titles are shown in their original language.</p></aside>
+    <footer class="publication-footer"><span data-i18n="full_name">Mohammad Bassam Kashmar</span><a class="profile-link" href="./" data-i18n="explore">Explore projects &amp; experience</a></footer>
+  </main>
+  <script src="./publications.js" defer></script>
+  <script src="./motion-control.js" defer></script>
+  <script src="./load-energy.js?v=2" defer></script>
+  <script src="./cache-client.js" defer></script>
+</body>
+</html>

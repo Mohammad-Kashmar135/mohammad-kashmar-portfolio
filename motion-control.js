@@ -6,7 +6,7 @@
 
   function syncMotion() {
     const editing = Boolean(document.activeElement?.closest('#request-form'));
-    const modalOpen = modal && !modal.classList.contains('hidden');
+    const modalOpen = Boolean(modal && !modal.classList.contains('hidden'));
     const paused = String(document.hidden || scrolling || editing || modalOpen);
     if (root.dataset.motionPaused === paused) return;
     root.dataset.motionPaused = paused;

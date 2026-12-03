@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 
 const paths = [
-  'index.html', 'publications.html', 'portfolio-fonts.css', 'portfolio-utilities.css',
+  'index.html', 'publications.html', 'publications.css', 'publications.js', 'portfolio-fonts.css', 'portfolio-utilities.css',
   'glass-rail.css', 'profile-avatar.jpg', 'load-energy.js', 'motion-control.js',
   'cache-client.js', 'portfolio-requests.js', 'assets/energy-field.bundle.mjs',
 ];
